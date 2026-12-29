@@ -5,7 +5,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from experiments.rag_summary import read_comments, retrieve, summarize, validate_summary
+from darija_sentiment.rag import (
+    generate_summary,
+    prediction_evidence,
+    retrieve,
+    summarize,
+    validate_summary,
+)
+from experiments.rag_summary import read_comments
 
 
 class RagSummaryTests(unittest.TestCase):
@@ -25,8 +32,16 @@ class RagSummaryTests(unittest.TestCase):
         evidence = [{"id": "C001", "label": "Positive", "text": "زوين"}]
         summary = {"positive": [{"theme": "Praise", "evidence": ["C001"]}], "negative": []}
         response = {"choices": [{"message": {"content": json.dumps(summary)}}]}
-        with patch("experiments.rag_summary.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
+        with patch("darija_sentiment.rag.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
             self.assertEqual(summarize(evidence, "http://localhost:8080", "test"), summary)
+
+    def test_generated_summary_keeps_original_ids(self):
+        predictions = [{"comment": "زوين", "label": 1}, {"comment": "زوين", "label": 1},
+                       {"comment": "خايب", "label": 0}]
+        self.assertEqual([r["id"] for r in prediction_evidence(predictions)], ["C001", "C003"])
+        with patch("darija_sentiment.rag.summarize", return_value={"positive": [], "negative": []}):
+            result = generate_summary(predictions, "http://localhost:8080", "test")
+        self.assertEqual(len(result["evidence"]), 2)
 
     def test_invalid_limit(self):
         with self.assertRaises(ValueError):

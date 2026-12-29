@@ -1,7 +1,7 @@
 name: Project tests
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**', 'release/**', 'fix/**']
     tags: ['v*']
   pull_request:
 jobs:

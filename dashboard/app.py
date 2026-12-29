@@ -24,9 +24,11 @@ with live:
     mode = st.radio("Input type", ["YouTube video", "Comments"], horizontal=True)
     value = st.text_area("Video URL or ID" if mode == "YouTube video" else "One comment per line")
     limit = st.number_input("Maximum video comments", min_value=1, max_value=500, value=100)
+    want_summary = st.checkbox("Generate optional LLM theme summary", value=False)
     if st.button("Analyze") and value.strip():
         payload = ({"video": value.strip(), "limit": int(limit)} if mode == "YouTube video"
                    else {"comments": value.splitlines()})
+        payload["generate_summary"] = want_summary
         request = Request(api_url + "/v1/predict", data=json.dumps(payload).encode("utf-8"),
                           headers={"Content-Type": "application/json"})
         try:
@@ -56,6 +58,18 @@ with live:
         st.caption("Consensus uses a majority of model votes. Ties are shown separately.")
         with st.expander("Compare individual models"):
             st.dataframe(model_rows(predictions), width="stretch")
+        if "summary_error" in result:
+            st.warning(result["summary_error"])
+        if "generated_summary" in result:
+            generated = result["generated_summary"]
+            st.subheader("LLM theme summary")
+            st.caption("Generated from selected examples. Check the cited comments for support.")
+            for label in ("positive", "negative"):
+                st.write(label.title())
+                for theme in generated["themes"][label]:
+                    st.write(f"{theme['theme']} · {', '.join(theme['evidence'])}")
+            with st.expander("Summary evidence"):
+                st.dataframe(generated["evidence"], width="stretch")
         st.download_button("Download predictions as CSV", csv_report(predictions).encode("utf-8-sig"),
                            file_name="darija_predictions.csv", mime="text/csv")
 with metrics:

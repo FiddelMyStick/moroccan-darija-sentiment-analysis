@@ -7,6 +7,8 @@ services:
     environment:
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
       INCLUDE_FINETUNED: "1"
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:

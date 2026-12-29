@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from os import environ
 from pathlib import Path
 from unittest.mock import patch
 
@@ -18,6 +19,41 @@ class FakeRegistry:
 
 
 class ApiTests(unittest.TestCase):
+    def test_optional_summary_does_not_block_predictions(self):
+        with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
+              patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
+              patch("darija_sentiment.api.LOG_DIR", Path(directory)),
+              patch.dict(environ, {"LLM_BASE_URL": "", "LLM_MODEL": ""}),
+              TestClient(app) as client):
+            response = client.post("/v1/predict", json={"comments": ["زوين"], "generate_summary": True})
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("summary_error", response.json())
+            self.assertEqual(response.json()["summary"]["count"], 1)
+
+    def test_optional_summary_returns_generated_evidence(self):
+        generated = {"themes": {"positive": [], "negative": []}, "evidence": []}
+        with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
+              patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
+              patch("darija_sentiment.api.LOG_DIR", Path(directory)),
+              patch.dict(environ, {"LLM_BASE_URL": "http://localhost:8080", "LLM_MODEL": "test"}),
+              patch("darija_sentiment.api.generate_summary", return_value=generated) as generate,
+              TestClient(app) as client):
+            response = client.post("/v1/predict", json={"comments": ["زوين"], "generate_summary": True})
+            self.assertEqual(response.json()["generated_summary"], generated)
+            generate.assert_called_once()
+
+    def test_optional_summary_failure_preserves_predictions(self):
+        with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
+              patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
+              patch("darija_sentiment.api.LOG_DIR", Path(directory)),
+              patch.dict(environ, {"LLM_BASE_URL": "http://localhost:8080", "LLM_MODEL": "test"}),
+              patch("darija_sentiment.api.generate_summary", side_effect=OSError),
+              TestClient(app) as client):
+            response = client.post("/v1/predict", json={"comments": ["زوين"], "generate_summary": True})
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("summary_error", response.json())
+            self.assertEqual(len(response.json()["predictions"]), 1)
+
     def test_video_prediction_flow(self):
         page = {"items": [{"snippet": {"topLevelComment": {"id": "one", "snippet": {"textDisplay": "زوين"}}}}]}
         with (tempfile.TemporaryDirectory(dir=ROOT) as directory,

@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from .baseline import ROOT
 from .config import youtube_key
 from .inference import ModelRegistry
+from .rag import generate_summary
 from .text import clean_text
 from .youtube import fetch_comments, parse_video_id, youtube_page
 
@@ -35,6 +36,7 @@ class PredictionRequest(BaseModel):
     comments: list[str] | None = Field(default=None, max_length=500)
     video: str | None = None
     limit: int = Field(default=100, ge=1, le=500)
+    generate_summary: bool = False
 
 
 @app.middleware("http")
@@ -87,6 +89,16 @@ def predict(request: PredictionRequest):
     if not texts:
         raise HTTPException(422, "No usable comments")
     report = app.state.registry.predict(texts)
+    if request.generate_summary:
+        base_url = os.environ.get("LLM_BASE_URL", "").strip()
+        model = os.environ.get("LLM_MODEL", "").strip()
+        if not (base_url and model):
+            report["summary_error"] = "The optional LLM is not configured. Predictions are still available."
+        else:
+            try:
+                report["generated_summary"] = generate_summary(report["predictions"], base_url, model)
+            except (OSError, ValueError, TypeError, KeyError, IndexError):
+                report["summary_error"] = "The optional LLM summary could not be completed. Predictions are still available."
     entry = {"timestamp": time.time(), "count": len(texts), "summary": report["summary"],
              "mean_length": sum(len(t) for t in texts) / len(texts),
              "arabic_fraction": sum(any("\u0600" <= c <= "\u06ff" for c in t) for t in texts) / len(texts)}

@@ -19,3 +19,8 @@
 - Publish the best-model bundle after checking its redistribution terms, then run the image build workflow.
 - Test evidence-linked RAG summaries and integrate them on a separate version branch.
 - Finish the Ubuntu demo and remote-access validation after the image and RAG checks.
+
+## 0.5.0 feature branch
+
+- Added an opt-in dashboard theme summary using retrieved comments and the configured chat model.
+- Added API fallback behavior and tests for generated evidence references. Live Qwen generation remains pending.

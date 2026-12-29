@@ -26,6 +26,8 @@ Report preparation and demonstration materials are in [reports/report_support.md
 
 See [build and release instructions](docs/build-and-release.md) for the best-model image workflow and [work log](docs/work-log.md) for version milestones.
 
+The optional theme-summary feature is described in [the RAG dashboard guide](docs/rag-dashboard.md).
+
 ## Data and evaluation
 
 The four named files in `data/annotations/` are the authoritative new annotations. The held-out annotator's labeled examples are held out for testing. The other annotations and original YouTube labels contribute to training and video-group validation. MSAC contributes to training, with a separate stratified holdout for comparison. Normalized duplicate texts and conflicting labels are excluded. Unlabeled examples are skipped.
