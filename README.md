@@ -1,5 +1,7 @@
 # Moroccan Darija YouTube sentiment analysis
 
+The project code is available under the [MIT license](LICENSE). External datasets and pretrained model weights are distributed separately and retain their respective terms.
+
 The application analyzes YouTube comments, compares sentiment classifiers and summarizes positive and negative predictions. It supports direct text input as well as a video URL or ID.
 
 ## Project map
