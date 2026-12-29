@@ -2,8 +2,16 @@
 
 import csv
 import io
+from collections import Counter
 
 LABEL_NAMES = {0: "Negative", 1: "Positive", None: "Tied"}
+
+
+def summarize_labels(labels):
+    counts = Counter(labels)
+    decided = counts[0] + counts[1]
+    return {"count": len(labels), "positive": counts[1], "negative": counts[0],
+            "tied": counts[None], "positive_fraction": counts[1] / decided if decided else None}
 
 
 def comment_rows(predictions):

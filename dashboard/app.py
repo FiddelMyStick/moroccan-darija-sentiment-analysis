@@ -8,8 +8,12 @@ from urllib.request import Request, urlopen
 
 import streamlit as st
 
-from darija_sentiment.inference import summarize_labels
-from darija_sentiment.presentation import comment_rows, csv_report, model_rows
+from darija_sentiment.presentation import (
+    comment_rows,
+    csv_report,
+    model_rows,
+    summarize_labels,
+)
 
 st.set_page_config(page_title="Darija Sentiment", layout="wide")
 st.title("Moroccan Darija sentiment analysis")

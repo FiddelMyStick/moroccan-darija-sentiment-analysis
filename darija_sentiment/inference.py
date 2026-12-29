@@ -6,16 +6,10 @@ from collections import Counter
 import joblib
 
 from .baseline import ROOT
+from .presentation import summarize_labels
 from .representations import ArabicEncoder, FineTunedEncoder, LogitClassifier
 from .text import clean_text
 from .train_models import ENCODER, MODELS
-
-
-def summarize_labels(labels):
-    counts = Counter(labels)
-    decided = counts[0] + counts[1]
-    return {"count": len(labels), "positive": counts[1], "negative": counts[0],
-            "tied": counts[None], "positive_fraction": counts[1] / decided if decided else None}
 
 
 class ModelRegistry:
