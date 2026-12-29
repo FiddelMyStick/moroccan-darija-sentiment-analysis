@@ -11,7 +11,7 @@ from .baseline import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", action="store_true", help="Package the portable image build")
-    parser.add_argument("--version", default="0.2.1", help="Release version, for example 0.2.1")
+    parser.add_argument("--version", default="0.3.0", help="Release version, for example 0.3.0")
     args = parser.parse_args()
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
         parser.error("Version must contain three numeric components")
@@ -42,7 +42,7 @@ def main():
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
         for path, name in files.items():
             if args.release and name in ("compose.yaml", "RELEASE.md"):
-                template_version = "0.2.0" if name == "compose.yaml" else "0.2.1"
+                template_version = "0.2.0" if name == "compose.yaml" else "0.3.0"
                 content = path.read_text(encoding="utf-8").replace(template_version, args.version)
                 archive.writestr(name, content)
             else:

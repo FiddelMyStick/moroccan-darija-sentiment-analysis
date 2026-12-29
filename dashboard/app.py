@@ -8,6 +8,9 @@ from urllib.request import Request, urlopen
 
 import streamlit as st
 
+from darija_sentiment.inference import summarize_labels
+from darija_sentiment.presentation import comment_rows, csv_report, model_rows
+
 st.set_page_config(page_title="Darija Sentiment", layout="wide")
 st.title("Moroccan Darija sentiment analysis")
 api_url = os.environ.get("API_URL", "http://localhost:8000").rstrip("/")
@@ -23,12 +26,34 @@ with live:
         request = Request(api_url + "/v1/predict", data=json.dumps(payload).encode("utf-8"),
                           headers={"Content-Type": "application/json"})
         try:
-            with urlopen(request, timeout=180) as response:
+            with st.spinner("Fetching and analyzing comments…"), urlopen(request, timeout=180) as response:
                 result = json.load(response)
-            st.json(result["summary"])
-            st.dataframe(result["predictions"], width="stretch")
+            st.session_state["last_result"] = result
+            st.session_state["last_mode"] = mode
         except (URLError, TimeoutError, ValueError) as exc:
             st.error(f"Could not complete the request: {exc}")
+    if "last_result" in st.session_state:
+        result = st.session_state["last_result"]
+        predictions = result["predictions"]
+        selected = result.get("selected_summary") or summarize_labels([r["label"] for r in predictions])
+        consensus = result["summary"]
+        st.subheader("Video sentiment summary" if st.session_state["last_mode"] == "YouTube video" else "Sentiment summary")
+        st.caption(f"Selected model · {result['selected_model']}")
+        cols = st.columns(3)
+        count = selected["count"]
+        cols[0].metric("Comments", count)
+        cols[1].metric("Positive", f"{100 * selected['positive'] / count:.1f}%" if count else "—")
+        cols[2].metric("Negative", f"{100 * selected['negative'] / count:.1f}%" if count else "—")
+        st.bar_chart({"Positive": [selected["positive"]], "Negative": [selected["negative"]]}, y_label="Count")
+        st.subheader("Per-comment predictions")
+        st.dataframe(comment_rows(predictions), width="stretch")
+        st.subheader("Model consensus")
+        st.write(f"Positive: {consensus['positive']} · Negative: {consensus['negative']} · Tied: {consensus['tied']}")
+        st.caption("Consensus uses a majority of model votes. Ties are shown separately.")
+        with st.expander("Compare individual models"):
+            st.dataframe(model_rows(predictions), width="stretch")
+        st.download_button("Download predictions as CSV", csv_report(predictions).encode("utf-8-sig"),
+                           file_name="darija_predictions.csv", mime="text/csv")
 with metrics:
     root = Path(__file__).resolve().parent.parent
     for name in ("tfidf", "word2vec", "marbert"):

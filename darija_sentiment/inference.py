@@ -11,6 +11,13 @@ from .text import clean_text
 from .train_models import ENCODER, MODELS
 
 
+def summarize_labels(labels):
+    counts = Counter(labels)
+    decided = counts[0] + counts[1]
+    return {"count": len(labels), "positive": counts[1], "negative": counts[0],
+            "tied": counts[None], "positive_fraction": counts[1] / decided if decided else None}
+
+
 class ModelRegistry:
     def __init__(self, model_dir=MODELS, encoder_dir=ENCODER, include_finetuned=False):
         self.models = {}
@@ -52,8 +59,6 @@ class ModelRegistry:
             counts = Counter(votes.values())
             consensus = None if counts[0] == counts[1] else int(counts[1] > counts[0])
             results.append({"comment": text, "label": votes[self.best], "consensus": consensus, "models": votes})
-        counts = Counter(row["consensus"] for row in results)
-        decided = counts[0] + counts[1]
-        return {"selected_model": self.best, "summary": {"count": len(results), "positive": counts[1],
-                "negative": counts[0], "tied": counts[None],
-                "positive_fraction": counts[1] / decided if decided else None}, "predictions": results}
+        return {"selected_model": self.best,
+                "summary": summarize_labels([r["consensus"] for r in results]),
+                "selected_summary": summarize_labels([r["label"] for r in results]), "predictions": results}
