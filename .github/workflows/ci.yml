@@ -14,7 +14,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: ruff check darija_sentiment tests dashboard experiments
-      - run: pytest -q
+      - run: python -m pytest -q
   image:
     needs: test
     runs-on: ubuntu-latest

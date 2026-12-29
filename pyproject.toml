@@ -16,4 +16,5 @@ include = ["darija_sentiment*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 norecursedirs = ["legacy", ".venv", "artifacts"]
