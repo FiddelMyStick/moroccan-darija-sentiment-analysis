@@ -7,6 +7,7 @@ COPY darija_sentiment ./darija_sentiment
 COPY dashboard ./dashboard
 COPY artifacts/models ./artifacts/models
 COPY artifacts/encoders ./artifacts/encoders
+COPY artifacts/experiments/marbert_finetuned ./artifacts/experiments/marbert_finetuned
 COPY reports/dataset_manifest.json ./reports/dataset_manifest.json
 ENV PYTHONUNBUFFERED=1
 CMD ["uvicorn", "darija_sentiment.api:app", "--host", "0.0.0.0", "--port", "8000"]

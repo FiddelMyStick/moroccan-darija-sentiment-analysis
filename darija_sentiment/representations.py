@@ -66,6 +66,35 @@ class ArabicEncoder:
         return np.vstack(chunks) if chunks else np.empty((0, self.model.config.hidden_size), dtype=np.float32)
 
 
+class FineTunedEncoder:
+    """Return classifier logits from a saved fine-tuned MARBERT checkpoint."""
+
+    def __init__(self, directory, device=None):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self.torch = torch
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True)
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            str(directory), local_files_only=True, use_kernels=False, attn_implementation="eager"
+        ).to(self.device).eval()
+
+    def transform(self, texts, batch_size=16):
+        chunks = []
+        with self.torch.inference_mode():
+            for start in range(0, len(texts), batch_size):
+                encoded = self.tokenizer([clean_text(t) for t in texts[start:start + batch_size]],
+                                         padding=True, truncation=True, max_length=96, return_tensors="pt").to(self.device)
+                chunks.append(self.model(**encoded).logits.cpu().numpy())
+        return np.vstack(chunks) if chunks else np.empty((0, 2), dtype=np.float32)
+
+
+class LogitClassifier:
+    def predict(self, logits):
+        return np.argmax(logits, axis=1)
+
+
 def download_encoder(directory, model_name=ENCODER_NAME):
     from transformers import AutoModel, AutoTokenizer
 

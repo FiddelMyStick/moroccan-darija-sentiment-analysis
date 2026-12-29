@@ -5,13 +5,14 @@ from collections import Counter
 
 import joblib
 
-from .representations import ArabicEncoder
+from .baseline import ROOT
+from .representations import ArabicEncoder, FineTunedEncoder, LogitClassifier
 from .text import clean_text
 from .train_models import ENCODER, MODELS
 
 
 class ModelRegistry:
-    def __init__(self, model_dir=MODELS, encoder_dir=ENCODER):
+    def __init__(self, model_dir=MODELS, encoder_dir=ENCODER, include_finetuned=False):
         self.models = {}
         self.vectorizers = {}
         self.scores = {}
@@ -26,6 +27,12 @@ class ModelRegistry:
             for classifier, scores in metrics["classifiers"].items():
                 self.models[representation][classifier] = joblib.load(folder / f"{classifier}.joblib")
                 self.scores[f"{representation}/{classifier}"] = scores["validation"]["classification_report"]["macro avg"]["f1-score"]
+        if include_finetuned:
+            folder = ROOT / "artifacts/experiments/marbert_finetuned"
+            result = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
+            self.vectorizers["marbert_finetuned"] = FineTunedEncoder(folder / "model")
+            self.models["marbert_finetuned"] = {"head": LogitClassifier()}
+            self.scores["marbert_finetuned/head"] = result["validation"]["macro_f1"]
         if not self.scores:
             raise RuntimeError("No trained models found")
         self.best = max(self.scores, key=self.scores.get)

@@ -19,6 +19,7 @@ def main():
     source.add_argument("--video")
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--include-finetuned", action="store_true", help="Include the local experimental checkpoint")
     args = parser.parse_args()
     if args.video:
         key = youtube_key()
@@ -33,7 +34,7 @@ def main():
     texts = [text for text in texts if clean_text(text)]
     if not texts:
         parser.error("No usable comments")
-    report = ModelRegistry().predict(texts)
+    report = ModelRegistry(include_finetuned=args.include_finetuned).predict(texts)
     output = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

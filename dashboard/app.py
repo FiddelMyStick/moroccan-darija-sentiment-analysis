@@ -40,6 +40,12 @@ with metrics:
                             "macro_f1": score["classification_report"]["macro avg"]["f1-score"]}
                           for model, splits in data["classifiers"].items() for split, score in splits.items()],
                          width="stretch")
+    tuned_path = Path(__file__).resolve().parent.parent / "artifacts/experiments/marbert_finetuned/metrics.json"
+    if tuned_path.exists():
+        st.subheader("Fine-tuned MARBERT")
+        tuned = json.loads(tuned_path.read_text(encoding="utf-8"))
+        st.dataframe([{ "split": split, "macro_f1": tuned[split]["macro_f1"]}
+                      for split in ("validation", "test_holdout", "test_msac")], width="stretch")
 with data_tab:
     path = Path(__file__).resolve().parent.parent / "reports/dataset_manifest.json"
     if path.exists():

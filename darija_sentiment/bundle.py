@@ -10,11 +10,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", action="store_true", help="Package the portable image build")
     args = parser.parse_args()
-    output = ROOT / ("release/darija-release-0.1.0.zip" if args.release else "release/darija-local-validation.zip")
+    output = ROOT / ("release/darija-release-0.2.0.zip" if args.release else "release/darija-local-validation.zip")
     files = {ROOT / name: name for name in (".dockerignore", "requirements.txt", "reports/dataset_manifest.json")}
     if args.release:
         files.update({ROOT / "Dockerfile.release": "Dockerfile.release", ROOT / "compose.release.yaml": "compose.yaml",
                       ROOT / "RELEASE.md": "RELEASE.md"})
+        for path in (ROOT / "artifacts/experiments/marbert_finetuned").rglob("*"):
+            if path.is_file():
+                files[path] = path.relative_to(ROOT).as_posix()
+        if not (ROOT / "artifacts/experiments/marbert_finetuned/model/model.safetensors").is_file():
+            raise FileNotFoundError("Fine-tuned checkpoint is missing")
     else:
         files.update({ROOT / "Dockerfile": "Dockerfile", ROOT / "compose.yaml": "compose.yaml"})
     for folder in ("darija_sentiment", "dashboard", "artifacts/models", "artifacts/encoders"):

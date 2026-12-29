@@ -24,7 +24,7 @@ stats = {"requests": 0, "server_errors": 0, "latency_ms_total": 0, "statuses": C
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.registry = ModelRegistry()
+    app.state.registry = ModelRegistry(include_finetuned=os.environ.get("INCLUDE_FINETUNED") == "1")
     yield
 
 
