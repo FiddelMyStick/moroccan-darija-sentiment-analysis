@@ -24,11 +24,13 @@ For the dashboard workflow, see [USER_GUIDE.md](USER_GUIDE.md). The current veri
 
 Report preparation and demonstration materials are in [reports/report_support.md](reports/report_support.md), [reports/demo_plan.md](reports/demo_plan.md) and [reports/course_delivery_checklist.md](reports/course_delivery_checklist.md).
 
+See [build and release instructions](docs/build-and-release.md) for the best-model image workflow and [work log](docs/work-log.md) for version milestones.
+
 ## Data and evaluation
 
-The four named files in `data/annotations/` are the authoritative new annotations. Hajar's labeled examples are held out for testing. The other annotations and original YouTube labels contribute to training and video-group validation. MSAC contributes to training, with a separate stratified holdout for comparison. Normalized duplicate texts and conflicting labels are excluded. Unlabeled examples are skipped.
+The four named files in `data/annotations/` are the authoritative new annotations. The held-out annotator's labeled examples are held out for testing. The other annotations and original YouTube labels contribute to training and video-group validation. MSAC contributes to training, with a separate stratified holdout for comparison. Normalized duplicate texts and conflicting labels are excluded. Unlabeled examples are skipped.
 
-Hajar's test examples can share videos with training examples. Video-group validation is the better measure of generalization to unseen videos. The MSAC holdout is from the same corpus as some training examples.
+The held-out annotator's test examples can share videos with training examples. Video-group validation is the better measure of generalization to unseen videos. The MSAC holdout is from the same corpus as some training examples.
 
 ## Local commands
 

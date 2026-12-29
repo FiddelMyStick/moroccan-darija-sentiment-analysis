@@ -120,11 +120,11 @@ def run(output, epochs=3, batch_size=4, accumulation=4, max_length=96, learning_
               "learning_rate": learning_rate, "selection": "validation macro F1",
               "split_sha256": manifest["split_sha256"], "history": history,
               "validation": evaluate(loaders["validation"], best_model),
-              "test_hajar": evaluate(loaders["test_hajar"], best_model),
+              "test_holdout": evaluate(loaders["test_holdout"], best_model),
               "test_msac": evaluate(loaders["test_msac"], best_model),
               "elapsed_seconds": round(time.monotonic() - started, 1)}
     (output / "metrics.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps({name: result[name]["macro_f1"] for name in ("validation", "test_hajar", "test_msac")},
+    print(json.dumps({name: result[name]["macro_f1"] for name in ("validation", "test_holdout", "test_msac")},
                      indent=2), flush=True)
     return result
 

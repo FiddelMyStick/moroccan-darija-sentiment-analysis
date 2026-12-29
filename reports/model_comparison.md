@@ -2,7 +2,7 @@
 
 Ranked by video-group validation macro F1.
 
-| Model | Validation F1 | Hajar F1 | MSAC F1 |
+| Model | Validation F1 | Annotator holdout F1 | MSAC F1 |
 |---|---:|---:|---:|
 | marbert/logistic | 0.730 | 0.661 | 0.919 |
 | marbert/svm | 0.726 | 0.651 | 0.898 |

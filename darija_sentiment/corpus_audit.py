@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .baseline import ROOT, normalize, read_rows
+from .dataset import NAMES
 
 RECORD = re.compile(r"^(['\"])(.*)\1\s*,\s*(pos|neg)\s*$", re.IGNORECASE)
 
@@ -58,10 +59,8 @@ def audit(path):
     for text, label in rows:
         groups[normalize(text)].add(label)
     reference = set()
-    for name in ("data/annotations/legacy_youtube_train.json", "data/annotations/legacy_youtube_test.json",
-                 "data/annotations/hajar.json", "data/annotations/oussama.json", "data/annotations/saad.json",
-                 "data/annotations/imane.json"):
-        source = ROOT / name
+    for name in ("legacy_youtube_train", "legacy_youtube_test", *NAMES):
+        source = ROOT / "data/annotations" / f"{name}.json"
         if source.exists():
             reference.update(normalize(r["comment"]) for r in read_rows(source) if isinstance(r.get("comment"), str))
     lengths = [len(text.split()) for text, _ in rows]

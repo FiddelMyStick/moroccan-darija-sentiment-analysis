@@ -25,9 +25,9 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "model_comparison.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     lines = ["# Model comparison", "", "Ranked by video-group validation macro F1.", "",
-             "| Model | Validation F1 | Hajar F1 | MSAC F1 |", "|---|---:|---:|---:|"]
+             "| Model | Validation F1 | Annotator holdout F1 | MSAC F1 |", "|---|---:|---:|---:|"]
     for row in rows:
-        lines.append(f"| {row['model']} | {row['validation_macro_f1']:.3f} | {row['test_hajar_macro_f1']:.3f} | {row['test_msac_macro_f1']:.3f} |")
+        lines.append(f"| {row['model']} | {row['validation_macro_f1']:.3f} | {row['test_holdout_macro_f1']:.3f} | {row['test_msac_macro_f1']:.3f} |")
     (folder / "model_comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     chart = ['<svg xmlns="http://www.w3.org/2000/svg" width="850" height="' + str(65 + 35 * len(rows)) + '">',
              '<rect width="100%" height="100%" fill="white"/>',
@@ -46,7 +46,7 @@ def main():
         matrices = ['<svg xmlns="http://www.w3.org/2000/svg" width="780" height="270">',
                     '<rect width="100%" height="100%" fill="white"/>',
                     f'<text x="15" y="22" font-family="sans-serif" font-size="16">{rows[0]["model"]} confusion matrices</text>']
-        for index, split in enumerate(("validation", "test_hajar", "test_msac")):
+        for index, split in enumerate(("validation", "test_holdout", "test_msac")):
             x = 15 + index * 255
             matrix = result["classifiers"][classifier][split]["confusion_matrix"]
             matrices.append(f'<text x="{x}" y="50" font-family="sans-serif" font-size="14">{split}</text>')

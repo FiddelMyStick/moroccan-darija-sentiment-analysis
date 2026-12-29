@@ -75,7 +75,7 @@ def train(representation, allow_download=False):
     for name, classifier in classifiers().items():
         classifier.fit(features["train"], labels["train"])
         scores = {split: metrics(labels[split], classifier.predict(features[split]))
-                  for split in ("validation", "test_hajar", "test_msac")}
+                  for split in ("validation", "test_holdout", "test_msac")}
         joblib.dump(classifier, output / f"{name}.joblib")
         results["classifiers"][name] = scores
     results["elapsed_seconds"] = round(time.monotonic() - started, 2)

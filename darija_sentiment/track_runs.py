@@ -20,7 +20,7 @@ def track_finetuned(mlflow, client, experiment_id, folder, include_checkpoint=Fa
         mlflow.log_params({key: result[key] for key in ("representation", "seed", "epochs", "batch_size",
                           "accumulation", "max_length", "learning_rate", "selection")})
         mlflow.log_param("train_split_sha256", result["split_sha256"]["train"])
-        for split in ("validation", "test_hajar", "test_msac"):
+        for split in ("validation", "test_holdout", "test_msac"):
             mlflow.log_metrics({f"{split}_macro_f1": result[split]["macro_f1"],
                                 f"{split}_accuracy": result[split]["accuracy"]})
         mlflow.log_artifact(str(metrics_path))

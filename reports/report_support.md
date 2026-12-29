@@ -25,27 +25,27 @@ The dashboard and API run as separate Compose services sharing one CPU image. Th
 
 ## Data and evaluation
 
-The canonical labeled sources include new YouTube annotations, legacy YouTube comments and MSAC. Normalized duplicate texts and conflicting labels are excluded. The split seed is 42. Hajar's annotations are held out. YouTube training and validation are grouped by video where IDs are available.
+The canonical labeled sources include new YouTube annotations, legacy YouTube comments and MSAC. Normalized duplicate texts and conflicting labels are excluded. The split seed is 42. One annotator's examples form the holdout. YouTube training and validation are grouped by video where IDs are available.
 
 | Split | Rows | Positive | Negative |
 |---|---:|---:|---:|
 | Train | 4,011 | 2,243 | 1,768 |
 | Video-group validation | 1,085 | 582 | 503 |
-| Hajar holdout | 573 | 222 | 351 |
+| Annotator holdout | 573 | 222 | 351 |
 | MSAC holdout | 394 | 195 | 199 |
 
-Hajar's holdout shares 105 video IDs with training. MSAC training and holdout come from the same corpus. Video-group validation is the main selection metric, and missing video IDs limit grouping. See `reports/dataset_manifest.json` for split hashes and source counts.
+The annotator holdout shares 105 video IDs with training. MSAC training and holdout come from the same corpus. Video-group validation is the main selection metric, and missing video IDs limit grouping. See `reports/dataset_manifest.json` for split hashes and source counts.
 
 Three additional files were staged separately. Their 17,945 candidate rows were not used for retraining. Much of `new2.csv` overlaps the existing corpus. Political stance and dialect differences make the remaining labels uncertain for this task. See `reports/external_data_audit.json`.
 
 ## Model results
 
-| Model | Validation macro F1 | Hajar macro F1 | MSAC macro F1 |
+| Model | Validation macro F1 | Annotator holdout macro F1 | MSAC macro F1 |
 |---|---:|---:|---:|
 | Frozen MARBERT + logistic regression | 0.7298 | 0.6612 | 0.9188 |
 | Fine-tuned MARBERT | 0.7428 | 0.6797 | 0.9136 |
 
-Other baselines appear in `reports/model_comparison.md`. Fine-tuning improved validation and Hajar scores in this run, while MSAC declined slightly. The best checkpoint was from epoch 1 of three. The validation diagnostic corrected 72 errors and introduced 57. See `reports/finetune_comparison.md` and `reports/validation_diagnostics.json`.
+Other baselines appear in `reports/model_comparison.md`. Fine-tuning improved validation and annotator holdout scores in this run, while MSAC declined slightly. The best checkpoint was from epoch 1 of three. The validation diagnostic corrected 72 errors and introduced 57. See `reports/finetune_comparison.md` and `reports/validation_diagnostics.json`.
 
 ## Demonstration evidence
 

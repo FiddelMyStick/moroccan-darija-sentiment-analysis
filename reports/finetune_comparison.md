@@ -1,16 +1,16 @@
 # MARBERTv2 fine-tuning experiment
 
-The experiment fine-tuned the encoder and classification head on the existing training split using the GTX 1660 Ti. The checkpoint was selected using video-group validation macro F1. Hajar and MSAC were evaluated after selection.
+The experiment fine-tuned the encoder and classification head on the existing training split using the GTX 1660 Ti. The checkpoint was selected using video-group validation macro F1. The annotator holdout and MSAC were evaluated after selection.
 
 | Macro F1 | Frozen MARBERT + logistic | Fine-tuned MARBERT |
 |---|---:|---:|
 | Video-group validation | 0.7298 | 0.7428 |
-| Hajar holdout | 0.6612 | 0.6797 |
+| Annotator holdout | 0.6612 | 0.6797 |
 | MSAC holdout | 0.9188 | 0.9136 |
 
 Validation F1 by epoch was 0.7428, 0.7403 and 0.7325. Epoch 1 was retained. The run took about 15 minutes.
 
-The improvement is from one training run. Hajar's comments can share videos with training, and the MSAC split comes from a corpus partly used for training. Short example phrases can still be misclassified.
+The improvement is from one training run. Held-out annotator comments can share videos with training, and the MSAC split comes from a corpus partly used for training. Short example phrases can still be misclassified.
 
 The checkpoint and full metrics are in `artifacts/experiments/marbert_finetuned/`. The existing `0.1.0` Docker release remains unchanged.
 

@@ -74,7 +74,7 @@ with metrics:
         st.subheader("Fine-tuned MARBERT")
         tuned = json.loads(tuned_path.read_text(encoding="utf-8"))
         st.dataframe([{ "split": split, "macro_f1": tuned[split]["macro_f1"]}
-                      for split in ("validation", "test_hajar", "test_msac")], width="stretch")
+                      for split in ("validation", "test_holdout", "test_msac")], width="stretch")
 with data_tab:
     path = Path(__file__).resolve().parent.parent / "reports/dataset_manifest.json"
     if path.exists():

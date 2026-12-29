@@ -1,0 +1,42 @@
+name: Build best-model demo image
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_bundle_url:
+        description: Public URL of the fine-tuned model bundle ZIP
+        required: true
+        type: string
+      model_bundle_sha256:
+        description: SHA-256 of the model bundle ZIP
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download and unpack model bundle
+        env:
+          MODEL_URL: ${{ inputs.model_bundle_url }}
+          MODEL_SHA256: ${{ inputs.model_bundle_sha256 }}
+        run: |
+          curl --fail --location --output "$RUNNER_TEMP/model.zip" "$MODEL_URL"
+          python -m darija_sentiment.model_bundle unpack --archive "$RUNNER_TEMP/model.zip" --sha256 "$MODEL_SHA256"
+      - name: Build and test image
+        run: |
+          docker build -f Dockerfile.best -t darija-sentiment:0.4.0-best .
+          docker run --rm darija-sentiment:0.4.0-best python -c "from darija_sentiment.inference import ModelRegistry; r=ModelRegistry(include_finetuned=True); print(r.best, r.predict(['هادشي زوين'])['summary'])"
+      - name: Export image
+        run: docker save darija-sentiment:0.4.0-best | gzip > darija-sentiment-0.4.0-best.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: darija-sentiment-0.4.0-best
+          path: |
+            darija-sentiment-0.4.0-best.tar.gz
+            compose.best.yaml
+          retention-days: 7

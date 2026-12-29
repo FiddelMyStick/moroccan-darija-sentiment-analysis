@@ -10,7 +10,8 @@ from .baseline import ROOT, read_rows
 from .text import clean_text
 
 ANNOTATIONS = ROOT / "data/annotations"
-NAMES = ("hajar", "oussama", "saad", "imane")
+NAMES = ("annotator_01", "annotator_02", "annotator_03", "annotator_04")
+HOLDOUT_ANNOTATOR = NAMES[0]
 
 
 def text_key(text):
@@ -41,26 +42,26 @@ def prepare(folder=ANNOTATIONS):
         if len({r["label"] for r in rows}) != 1:
             conflicts += 1
             continue
-        # Reserve Hajar's examples first, even if another source repeats them.
-        unique.append(next((r for r in rows if r["annotator"] == "hajar"), rows[0]))
-    hajar = [r for r in unique if r["annotator"] == "hajar"]
+        # Reserve the holdout annotator's examples when another source repeats them.
+        unique.append(next((r for r in rows if r["annotator"] == HOLDOUT_ANNOTATOR), rows[0]))
+    holdout = [r for r in unique if r["annotator"] == HOLDOUT_ANNOTATOR]
     msac = [r for r in unique if r["source"] == "msac"]
-    youtube = [r for r in unique if r["source"] != "msac" and r["annotator"] != "hajar"]
+    youtube = [r for r in unique if r["source"] != "msac" and r["annotator"] != HOLDOUT_ANNOTATOR]
     groups_youtube = [r["video_id"] or r["text_key"] for r in youtube]
     train_idx, val_idx = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42).split(
         youtube, groups=groups_youtube))
     msac_train, msac_test = train_test_split(msac, test_size=0.2, random_state=42,
                                            stratify=[r["label"] for r in msac])
     splits = {"train": [youtube[i] for i in train_idx] + msac_train,
-              "validation": [youtube[i] for i in val_idx], "test_hajar": hajar, "test_msac": msac_test}
+              "validation": [youtube[i] for i in val_idx], "test_holdout": holdout, "test_msac": msac_test}
     video_train = {r["video_id"] for r in splits["train"] if r["video_id"]}
-    video_hajar = {r["video_id"] for r in hajar if r["video_id"]}
+    video_holdout = {r["video_id"] for r in holdout if r["video_id"]}
     manifest = {"seed": 42, "input_rows": len(candidates), "invalid_or_unlabeled": invalid,
                 "conflicting_text_groups_excluded": conflicts, "unique_rows": len(unique),
                 "splits": {name: {"rows": len(rows), "labels": dict(Counter(r["label"] for r in rows)),
                                   "sources": dict(Counter(r["source"] for r in rows))}
                            for name, rows in splits.items()},
-                "hajar_videos_also_in_train": len(video_train & video_hajar),
+                "holdout_videos_also_in_train": len(video_train & video_holdout),
                 "split_sha256": {name: hashlib.sha256("\n".join(sorted(r["text_key"] for r in rows)).encode()).hexdigest()
                                  for name, rows in splits.items()}}
     return splits, manifest

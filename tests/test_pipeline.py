@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from darija_sentiment.dataset import ANNOTATIONS, NAMES, prepare
+from darija_sentiment.dataset import ANNOTATIONS, HOLDOUT_ANNOTATOR, NAMES, prepare
 from darija_sentiment.representations import Word2VecFeatures
 from darija_sentiment.text import clean_text
 
@@ -37,8 +37,8 @@ class PipelineTests(unittest.TestCase):
         for i, group in enumerate(keys):
             for other in keys[i + 1:]:
                 self.assertFalse(group & other)
-        self.assertTrue(all(r["annotator"] == "hajar" for r in splits["test_hajar"]))
-        self.assertTrue(all(r["annotator"] != "hajar" for r in splits["train"]))
+        self.assertTrue(all(r["annotator"] == HOLDOUT_ANNOTATOR for r in splits["test_holdout"]))
+        self.assertTrue(all(r["annotator"] != HOLDOUT_ANNOTATOR for r in splits["train"]))
         train_videos = {r["video_id"] for r in splits["train"] if r["video_id"]}
         validation_videos = {r["video_id"] for r in splits["validation"] if r["video_id"]}
         self.assertFalse(train_videos & validation_videos)

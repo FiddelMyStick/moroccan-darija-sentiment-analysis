@@ -28,7 +28,7 @@
         "youtube_legacy": 561
       }
     },
-    "test_hajar": {
+    "test_holdout": {
       "rows": 573,
       "labels": {
         "1": 222,
@@ -49,11 +49,11 @@
       }
     }
   },
-  "hajar_videos_also_in_train": 105,
+  "holdout_videos_also_in_train": 105,
   "split_sha256": {
     "train": "55074f113542a77630229a76064c209084995d9bdff351b6324626e4cf71e2f9",
     "validation": "b8ca9c2749cf5f63fa092bbdd0225a882940d99cd7b480089918749a300474cb",
-    "test_hajar": "cd063086c48b4a2f0870a49a31c5ca08c3d03feee44d849ecd27c5d7f201a4a2",
+    "test_holdout": "cd063086c48b4a2f0870a49a31c5ca08c3d03feee44d849ecd27c5d7f201a4a2",
     "test_msac": "c8b7203174cb3b053908603c5999e172e4dd34efb26c88243668c622b8467ff4"
   }
 }

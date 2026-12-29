@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .baseline import ROOT, normalize, read_rows
 from .config import youtube_key
+from .dataset import NAMES
 from .label_collection import arabic_candidate, channel_videos, fingerprint
 from .youtube import fetch_comments, youtube_page
 
@@ -86,7 +87,7 @@ def main():
     key = youtube_key()
     if not key:
         parser.error("Set YOUTUBE_API_KEY in the project .env file")
-    batches = [read_rows(args.previous / f"{name}.json") for name in ("hajar", "oussama", "saad", "imane")]
+    batches = [read_rows(args.previous / f"{name}.json") for name in NAMES]
     previous = [row for batch in batches for row in batch]
     sizes = list(map(len, batches))
     seen = exclusion_hashes(previous)

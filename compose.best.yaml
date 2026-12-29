@@ -1,0 +1,26 @@
+services:
+  api:
+    image: ${DEMO_IMAGE:-darija-sentiment:0.4.0-best}
+    build:
+      context: .
+      dockerfile: Dockerfile.best
+    environment:
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      INCLUDE_FINETUNED: "1"
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - sentiment-logs:/app/logs
+    restart: unless-stopped
+  dashboard:
+    image: ${DEMO_IMAGE:-darija-sentiment:0.4.0-best}
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "${DASHBOARD_PORT:-8501}:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  sentiment-logs:
