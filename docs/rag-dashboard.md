@@ -12,6 +12,8 @@ The reported Elucidator server uses the alias `local-model`. Its `127.0.0.1:8080
 
 Automated tests cover retrieval, evidence references, the API response and the unconfigured fallback using a fake chat response. Live generation with Qwen remains to be tested. Review generated themes against their cited comments. Centroid retrieval can miss less common themes and valid IDs do not guarantee accurate summaries.
 
+A two-comment Qwen smoke test returned the expected structure with generic `Positive` and `Negative` themes. The prompt now requests specific topics and validation rejects those bare labels. End-to-end generation with the revised prompt still needs a live check.
+
 ## Release boundary
 
 Keep the validated 0.3.1 VM demo available. Merge this branch after the live model check and dashboard demonstration pass. The final VM deployment and remote-access check come afterward.

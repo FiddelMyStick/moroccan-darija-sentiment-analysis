@@ -24,3 +24,4 @@
 
 - Added an opt-in dashboard theme summary using retrieved comments and the configured chat model.
 - Added API fallback behavior and tests for generated evidence references. Live Qwen generation remains pending.
+- Verified the published checkpoint checksum and observed Qwen return the expected JSON structure in a two-comment test. The theme labels were generic, so the prompt now requests specific topics and validation rejects bare sentiment labels. A live end-to-end summary remains to be checked.

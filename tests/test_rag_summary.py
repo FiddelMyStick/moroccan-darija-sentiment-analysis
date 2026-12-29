@@ -27,6 +27,9 @@ class RagSummaryTests(unittest.TestCase):
         invalid = {"positive": [{"theme": "Praise", "evidence": ["C002"]}], "negative": []}
         with self.assertRaises(ValueError):
             validate_summary(invalid, evidence)
+        generic = {"positive": [{"theme": "Positive", "evidence": ["C001"]}], "negative": []}
+        with self.assertRaises(ValueError):
+            validate_summary(generic, evidence)
 
     def test_llm_response_with_fake_server(self):
         evidence = [{"id": "C001", "label": "Positive", "text": "زوين"}]
