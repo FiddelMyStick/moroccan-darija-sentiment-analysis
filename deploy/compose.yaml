@@ -1,0 +1,23 @@
+services:
+  api:
+    image: ${PROJECT_IMAGE:-darija-sentiment:local}
+    env_file: ../.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../artifacts:/app/artifacts:ro
+      - ../logs:/app/logs
+    restart: unless-stopped
+  dashboard:
+    image: ${PROJECT_IMAGE:-darija-sentiment:local}
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../artifacts:/app/artifacts:ro
+      - ../reports/dataset_manifest.json:/app/reports/dataset_manifest.json:ro
+    depends_on:
+      - api
+    restart: unless-stopped

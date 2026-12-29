@@ -1,0 +1,24 @@
+name: Project tests
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check darija_sentiment tests dashboard experiments
+      - run: pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t darija-sentiment:ci .
+      - run: docker run --rm darija-sentiment:ci python -c "from darija_sentiment.api import app; from darija_sentiment.presentation import csv_report; print(app.title)"
