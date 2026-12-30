@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from darija_sentiment.rag import (
     generate_summary,
+    make_messages,
     prediction_evidence,
     retrieve,
     summarize,
@@ -16,6 +17,14 @@ from experiments.rag_summary import read_comments
 
 
 class RagSummaryTests(unittest.TestCase):
+    def test_prompt_treats_predictions_as_fallible(self):
+        evidence = [{"id": "C001", "label": "Positive", "text": "الصوت خايب"}]
+        messages = make_messages(evidence)
+        self.assertIn("predictions and may be wrong", messages[0]["content"])
+        self.assertIn("Omit comments", messages[0]["content"])
+        self.assertIn("every cited comment", messages[0]["content"])
+        self.assertEqual(json.loads(messages[1]["content"]), evidence)
+
     def test_retrieval_and_evidence_validation(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "comments.csv"
@@ -34,6 +43,13 @@ class RagSummaryTests(unittest.TestCase):
     def test_llm_response_with_fake_server(self):
         evidence = [{"id": "C001", "label": "Positive", "text": "زوين"}]
         summary = {"positive": [{"theme": "Praise", "evidence": ["C001"]}], "negative": []}
+        response = {"choices": [{"message": {"content": json.dumps(summary)}}]}
+        with patch("darija_sentiment.rag.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
+            self.assertEqual(summarize(evidence, "http://localhost:8080", "test"), summary)
+
+    def test_llm_can_omit_mislabeled_evidence(self):
+        evidence = [{"id": "C001", "label": "Positive", "text": "الصوت خايب"}]
+        summary = {"positive": [], "negative": []}
         response = {"choices": [{"message": {"content": json.dumps(summary)}}]}
         with patch("darija_sentiment.rag.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
             self.assertEqual(summarize(evidence, "http://localhost:8080", "test"), summary)
