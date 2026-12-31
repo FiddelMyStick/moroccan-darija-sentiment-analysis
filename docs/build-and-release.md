@@ -6,7 +6,7 @@ The regular CI job tests the source and builds a development image. That image d
 
 The optional 0.4.0 best-model build uses only the fine-tuned MARBERT checkpoint. Its image contains the application, tokenizer, checkpoint and metrics. It supports prediction and CSV export with one model. Multi-model comparison requires the full demo.
 
-The 0.5.0 candidate uses the same verified fine-tuned checkpoint bundle and adds the optional RAG code. Theme generation stays opt-in and needs an LLM endpoint reachable from the API container. Its grounding errors mean this feature remains experimental.
+The 0.5.0 candidate uses the same verified fine-tuned checkpoint bundle and adds the optional RAG code. Theme generation stays opt-in and needs an LLM endpoint reachable from the API container. Its grounding and coverage limits mean this feature remains experimental. The 0.5.1 candidate contains the reviewed conservative prompt update and the same model bundle; it does not improve the sentiment classifier.
 
 ## Prepare the checkpoint bundle
 
@@ -25,6 +25,8 @@ This creates a ZIP and a matching `.zip.sha256` file. The ZIP is a model asset a
 3. The workflow checks the version, builds and smoke-tests `darija-sentiment:<version>-best`, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image and `compose.best.yaml`.
 
 The manually triggered workflow does not publish an image to a container registry. The VM already has Docker and runs prior demo versions on ports 8002–8005 and 8502–8505. Start a new demo on unused ports, such as 8006 and 8506, after checking the live VM status. Keep the existing demos intact while validating.
+
+For versions after 0.5.0, set `DEMO_IMAGE` explicitly when starting Compose: the artifact's committed `compose.best.yaml` default remains `darija-sentiment:0.5.0-best`. For example, use `DEMO_IMAGE=darija-sentiment:0.5.1-best` for the 0.5.1 artifact.
 
 ## Run the downloaded image
 

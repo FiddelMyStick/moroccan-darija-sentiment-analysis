@@ -31,7 +31,7 @@ The updated prompt was evaluated with the same eight retrieved IDs using Qwen2.5
 ## Priorities before presentation
 
 1. Freeze the working 0.4.0 VM demo as fallback. Confirm live YouTube analysis and CSV export on the chosen video. Keep a saved result for interruptions.
-2. Keep the optional RAG UI in the final app as an incomplete/experimental feature. API and dashboard integration has been checked against a reachable LLM, including disabled and unavailable-LLM paths. Review the current uncommitted prompt patch, then build a new versioned image because the existing 0.5.0 artifact predates it. Keep 0.4.0 available as the VM fallback and do not claim general semantic accuracy.
+2. Keep the optional RAG UI in the final app as an incomplete/experimental feature. API and dashboard integration has been checked against a reachable LLM, including disabled and unavailable-LLM paths. The updated prompt is in the staged 0.5.1 image. Keep 0.4.0 available as the VM fallback and do not claim general semantic accuracy.
 3. Update the architecture and API contract in the report. Show dashboard and API as two entry points to the same backend. Document one direct-text and one video request, error cases and response fields from the actual API.
 4. Produce a measured drift example and end-to-end latency figures. Separate model latency, YouTube wait time and optional LLM time. Record the exact procedure and results.
 5. Prepare the 20–30 page report with bibliography, diagrams, data provenance, preprocessing examples, evaluation methodology, baseline comparisons, costs, limitations and delivery evidence. Use actual references for datasets, models, tools and methods. Verify course expectations with the supervisor.
