@@ -10,9 +10,9 @@ The reported Elucidator server uses the alias `local-model`. Its `127.0.0.1:8080
 
 ## Validation
 
-Automated tests cover retrieval, evidence references, the API response and the unconfigured fallback using a fake chat response. Live generation with Qwen remains to be tested. Review generated themes against their cited comments. Centroid retrieval can miss less common themes and valid IDs do not guarantee accurate summaries.
+Automated tests cover retrieval, evidence references, the API response and the unconfigured fallback using a fake chat response. Review generated themes against their cited comments. Centroid retrieval can miss less common themes and valid IDs do not guarantee accurate summaries.
 
-A two-comment Qwen smoke test returned generic themes. A subsequent four-comment test produced specific, supported themes. A real 20-comment export produced valid IDs but also grouped unrelated comments and trusted questionable predicted labels. The prompt now asks the model to omit unclear or conflicting comments and group only comments supporting the same topic. This latest prompt needs a live check on the same export. ID validation cannot establish semantic support.
+A two-comment Qwen smoke test returned generic themes. A subsequent four-comment test produced specific, supported themes. Two checks on a real 20-comment export produced valid IDs but also grouped unrelated comments. The second prompt asked the model to omit unclear or conflicting comments. It still grouped unrelated evidence and generated Chinese themes because no output language was specified. ID validation cannot establish semantic support. Live dashboard generation remains unverified.
 
 ## Release boundary
 

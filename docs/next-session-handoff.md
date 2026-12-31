@@ -2,6 +2,16 @@
 
 Continue my Moroccan Darija YouTube sentiment analysis project as my engineering colleague. Work in the Legion workspace `C:\Users\Legion\Desktop\projet_s6`. Give me clear numbered steps whenever physical actions on another machine are needed. Keep progress and file purposes recorded in `docs/work-log.md` and report material in `reports/report_support.md`. Evaluate evidence independently and explain limitations.
 
+## Urgent supervisor delivery update
+
+I have two days for development. Colleagues will prepare the 15-minute presentation and 20–30 page report with bibliography. Give them accurate Markdown evidence. Read `docs/supervisor-delivery-plan.md` first for the supervisor's questions, evidence, decisions and priorities. The delivery plan supersedes older status notes below. The user clarified that sessions means accounts and authentication and does not want account management for this stateless service.
+
+Read `docs/service-contract.md` for the API contract. The current local changes add explicit English/French theme selection, a repeatable local inference benchmark and a synthetic drift demonstration. Results are in `reports/prediction_latency.json` and `reports/drift_demo.json`. Check the working tree before continuing. No public deployment has been validated. The requested security layer and remote deployment require separate review.
+
+The latest live Qwen test returned Chinese themes and still grouped unrelated comments. The prompt leaves the output language unspecified. Do not describe the RAG summary as validated. Prioritize the working 0.4.0 demo and report. Treat my suggestions about public APIs, additional microservices and sessions as options to evaluate. The current Streamlit dashboard already calls the FastAPI backend, which fetches YouTube comments. Clarify what the supervisor means by sessions. Record actual results and remaining gaps.
+
+Required presentation topics include audience and purpose, target metrics and baseline comparison, architecture, MLflow outside serving containers, UI and API endpoints, RAG value, ingestion concerns, explainability, costs, data preprocessing, drift examples and latency. Prepare a reproducible demo and bibliography. The requested security assessment remains a separate outstanding review. Avoid claiming unmeasured results.
+
 ## First read
 
 Read the root Markdown files, especially `README.md`, `USER_GUIDE.md`, `RELEASE.md`, `project_handoff_prompt.md` and `course_pipeline_and_resources_addendum.md`. The last two describe the original goals and course requirements and may contain historical assumptions.

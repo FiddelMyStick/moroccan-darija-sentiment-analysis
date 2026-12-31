@@ -41,6 +41,13 @@ class ApiTests(unittest.TestCase):
             response = client.post("/v1/predict", json={"comments": ["زوين"], "generate_summary": True})
             self.assertEqual(response.json()["generated_summary"], generated)
             generate.assert_called_once()
+            self.assertEqual(generate.call_args.args[-1], "en")
+            response = client.post("/v1/predict", json={"comments": ["زوين"], "generate_summary": True,
+                                                        "theme_language": "fr"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(generate.call_args.args[-1], "fr")
+            self.assertEqual(client.post("/v1/predict", json={"comments": ["زوين"],
+                                                              "theme_language": "xx"}).status_code, 422)
 
     def test_optional_summary_failure_preserves_predictions(self):
         with (tempfile.TemporaryDirectory(dir=ROOT) as directory,

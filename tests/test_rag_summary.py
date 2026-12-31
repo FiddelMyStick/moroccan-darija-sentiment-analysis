@@ -17,6 +17,12 @@ from experiments.rag_summary import read_comments
 
 
 class RagSummaryTests(unittest.TestCase):
+    def test_theme_language_is_explicit(self):
+        self.assertIn("Write every theme in English", make_messages([])[0]["content"])
+        self.assertIn("Write every theme in French", make_messages([], "fr")[0]["content"])
+        with self.assertRaises(ValueError):
+            make_messages([], "unknown")
+
     def test_prompt_treats_predictions_as_fallible(self):
         evidence = [{"id": "C001", "label": "Positive", "text": "الصوت خايب"}]
         messages = make_messages(evidence)

@@ -25,8 +25,8 @@ def reference():
     return build_reference()
 
 
-def check(path):
-    base = reference()
+def check(path, reference_stats=None):
+    base = reference() if reference_stats is None else reference_stats
     with Path(path).open(encoding="utf-8") as stream:
         rows = [json.loads(line) for line in stream if line.strip()]
     if not rows:

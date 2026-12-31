@@ -1,0 +1,31 @@
+{
+  "scope": "Local normalization, tokenization and fine-tuned inference; excludes startup, HTTP, YouTube and LLM.",
+  "device": "cpu",
+  "torch_threads": 4,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "warmup": 1,
+  "repeats": 5,
+  "results": [
+    {
+      "batch_size": 1,
+      "mean_ms": 39.3421800021315,
+      "median_ms": 36.54490000917576,
+      "p95_ms": 47.59529999864753,
+      "mean_ms_per_comment": 39.3421800021315
+    },
+    {
+      "batch_size": 8,
+      "mean_ms": 104.00841999799013,
+      "median_ms": 103.02169999340549,
+      "p95_ms": 111.79520000587218,
+      "mean_ms_per_comment": 13.001052499748766
+    },
+    {
+      "batch_size": 32,
+      "mean_ms": 305.62772000266705,
+      "median_ms": 300.5693000013707,
+      "p95_ms": 331.74850000068545,
+      "mean_ms_per_comment": 9.550866250083345
+    }
+  ]
+}

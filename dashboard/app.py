@@ -25,10 +25,14 @@ with live:
     value = st.text_area("Video URL or ID" if mode == "YouTube video" else "One comment per line")
     limit = st.number_input("Maximum video comments", min_value=1, max_value=500, value=100)
     want_summary = st.checkbox("Generate optional LLM theme summary", value=False)
+    theme_language = "en"
+    if want_summary:
+        theme_language = {"English": "en", "French": "fr"}[st.selectbox("Theme language", ["English", "French"])]
     if st.button("Analyze") and value.strip():
         payload = ({"video": value.strip(), "limit": int(limit)} if mode == "YouTube video"
                    else {"comments": value.splitlines()})
         payload["generate_summary"] = want_summary
+        payload["theme_language"] = theme_language
         request = Request(api_url + "/v1/predict", data=json.dumps(payload).encode("utf-8"),
                           headers={"Content-Type": "application/json"})
         try:

@@ -26,3 +26,5 @@ reports/*
 !reports/report_support.md
 !reports/demo_plan.md
 !reports/course_delivery_checklist.md
+!reports/prediction_latency.json
+!reports/drift_demo.json

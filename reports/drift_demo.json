@@ -1,0 +1,43 @@
+{
+  "scope": "Synthetic aggregate summaries; not measured production drift.",
+  "scenarios": {
+    "reference_like": {
+      "count": 100,
+      "reference": {
+        "mean_length": 72.95512341062079,
+        "arabic_fraction": 0.9990027424582398,
+        "positive_fraction": 0.5592121665420094
+      },
+      "observed": {
+        "mean_length": 72.95512341062079,
+        "arabic_fraction": 0.9990027424582398,
+        "positive_fraction": 0.56
+      },
+      "flags": {
+        "length_shift": false,
+        "script_shift": false,
+        "positive_rate_shift": false
+      },
+      "drift": false
+    },
+    "shifted": {
+      "count": 100,
+      "reference": {
+        "mean_length": 72.95512341062079,
+        "arabic_fraction": 0.9990027424582398,
+        "positive_fraction": 0.5592121665420094
+      },
+      "observed": {
+        "mean_length": 145.91024682124157,
+        "arabic_fraction": 0.0,
+        "positive_fraction": 0.0
+      },
+      "flags": {
+        "length_shift": true,
+        "script_shift": true,
+        "positive_rate_shift": true
+      },
+      "drift": true
+    }
+  }
+}

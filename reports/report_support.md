@@ -61,4 +61,20 @@ The live Ubuntu 0.3.0 demo returned 20 predictions. The selected model gave 9 po
 
 ## Optional extension
 
-An experimental CLI in `experiments/rag_summary.py` retrieves representative comments from the predicted classes in an exported CSV. It can request themes with evidence IDs from a local llama.cpp chat server. Numeric percentages remain the classifier's responsibility. Retrieval and a mocked response passed locally. Live LLM generation and dashboard integration remain untested and are outside the validated release.
+The 0.5.0 feature branch adds optional themes to the API and dashboard. The CLI in `experiments/rag_summary.py` retrieves representative comments and requests themes with evidence IDs from a local llama.cpp chat server. Numeric percentages remain the classifier's responsibility. Live Qwen tests passed on four synthetic examples, but a real 20-row export produced poorly grouped themes even after prompt revision. The model also generated Chinese themes when no output language was specified. Citation ID validation does not verify semantic support. Integrated dashboard validation remains outstanding.
+
+## Serving and operations
+
+The Streamlit dashboard calls the same FastAPI backend that programmatic clients can use. The backend fetches YouTube comments and runs preprocessing and prediction. The API exposes `GET /health`, `GET /stats` and `POST /v1/predict`. The latter accepts either `comments` or `video` with an optional `limit`. Show response examples from the running version.
+
+MLflow records training experiments in local SQLite outside the serving containers. Request statistics and prediction summaries support monitoring. The drift script compares mean comment length, Arabic-script fraction and predicted positive rate with reference values. These are heuristic signals and can fluctuate substantially on small samples.
+
+See `docs/supervisor-delivery-plan.md` for the presentation requirements, cost discussion, latency evidence and remaining measurements.
+
+## Additional measurements and explainability
+
+The CPU benchmark in `reports/prediction_latency.json` measured local fine-tuned inference on Legion using four Torch threads, one warmup and five repetitions. Mean times were 39.3 ms for one comment, 104.0 ms for eight and 305.6 ms for 32. These exclude model loading, HTTP, YouTube and LLM calls. Results may vary by machine and input.
+
+`reports/drift_demo.json` shows synthetic reference-like and shifted summaries passed to the drift checker. The shifted example flags length, script and positive-rate changes. This illustrates the method and does not establish real production drift.
+
+`experiments/explain_tfidf.py` decomposes the logistic baseline's score into an intercept and feature contributions. A positive example was classified negative by this baseline in a local run. Feature contributions describe the linear baseline only. Model voting and cited RAG themes do not explain the fine-tuned transformer's internal decision.

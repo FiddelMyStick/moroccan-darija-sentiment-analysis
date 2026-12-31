@@ -33,3 +33,19 @@
 - Updated `darija_sentiment/rag.py` to treat predicted labels as fallible, skip unclear or conflicting comments and group only directly supported topics. Added offline prompt and omission tests in `tests/test_rag_summary.py`.
 - Legion checks passed with 40 pytest tests and Ruff. The updated prompt has not yet been tested against the live Qwen server. Citation validation checks IDs, not semantic truth.
 - Added `docs/next-session-handoff.md` for the next session. Continue on the feature branch, validate the live prompt and integrated dashboard, then prepare the 0.5.0 release.
+
+### Supervisor delivery update
+
+- The user reran the updated prompt on the real export. Qwen generated Chinese themes and still grouped unrelated evidence. The prompt did not specify an output language. Semantic grounding remains unverified.
+- Checked the current normalizer and legacy collector. The current flow does not filter French or English. The legacy collector used language detection to exclude those languages.
+- Added `docs/supervisor-delivery-plan.md` with the supervisor's requirements, evidence, gaps and a two-day plan. Updated the handoff, delivery checklist and report support.
+- The current dashboard already uses the FastAPI backend, which fetches YouTube comments. The working VM demo remains the presentation fallback. No new public deployment or live dashboard RAG validation was performed.
+
+### Development and evidence
+
+- Added English/French theme language selection to the optional RAG API, dashboard and CLI. Language compliance remains model-dependent.
+- Added `experiments/benchmark_prediction.py` and ran the fine-tuned model on Legion CPU with four threads, one warmup and five repeats. Mean inference times were 39.3 ms for one, 104.0 ms for eight and 305.6 ms for 32 comments. Results are in `reports/prediction_latency.json`. These exclude startup and external services.
+- Added `experiments/monitoring_demo.py` and recorded synthetic reference-like and shifted cases in `reports/drift_demo.json`. The shifted case triggered all three flags.
+- Added `experiments/explain_tfidf.py` for logistic baseline feature contributions. A local run predicted negative for the illustrative phrase “هاد الشرح زوين بزاف”. This is a baseline diagnostic, not an explanation of the fine-tuned model.
+- Added `docs/service-contract.md` for API clients. Updated the handoff to reflect the user's stateless-service preference and the development deadline.
+- All 44 tests and Ruff passed on Legion. Changes remain local pending review and release validation. The security layer and final remote deployment remain unverified.

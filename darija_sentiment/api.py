@@ -7,6 +7,7 @@ from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import Lock
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -37,6 +38,7 @@ class PredictionRequest(BaseModel):
     video: str | None = None
     limit: int = Field(default=100, ge=1, le=500)
     generate_summary: bool = False
+    theme_language: Literal["en", "fr"] = "en"
 
 
 @app.middleware("http")
@@ -96,7 +98,8 @@ def predict(request: PredictionRequest):
             report["summary_error"] = "The optional LLM is not configured. Predictions are still available."
         else:
             try:
-                report["generated_summary"] = generate_summary(report["predictions"], base_url, model)
+                report["generated_summary"] = generate_summary(report["predictions"], base_url, model,
+                                                               request.theme_language)
             except (OSError, ValueError, TypeError, KeyError, IndexError):
                 report["summary_error"] = "The optional LLM summary could not be completed. Predictions are still available."
     entry = {"timestamp": time.time(), "count": len(texts), "summary": report["summary"],
