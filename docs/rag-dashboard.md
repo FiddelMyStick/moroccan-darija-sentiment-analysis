@@ -12,7 +12,7 @@ The reported Elucidator server uses the alias `local-model`. Its `127.0.0.1:8080
 
 Automated tests cover retrieval, evidence references, the API response and the unconfigured fallback using a fake chat response. Review generated themes against their cited comments. Centroid retrieval can miss less common themes and valid IDs do not guarantee accurate summaries.
 
-A two-comment Qwen smoke test returned generic themes. A subsequent four-comment test produced specific, supported themes. Two checks on a real 20-comment export produced valid IDs but also grouped unrelated comments. The second prompt asked the model to omit unclear or conflicting comments. It still grouped unrelated evidence and generated Chinese themes because no output language was specified. ID validation cannot establish semantic support. Live dashboard generation remains unverified.
+A two-comment Qwen smoke test returned generic themes. A subsequent four-comment test produced specific, supported themes. Checks on a real 20-comment export produced valid IDs but grouped unrelated evidence. The latest run requested English and returned English themes. C002 and C004 were reasonably grouped as praise, C001, C006 and C008 were broadly supported, but C007 was incorrectly described as appreciation despite criticizing local schools and network service. C005 was assigned a corruption theme that does not fit its main historical and ethnic-identity argument. Output-language control works in this sample; semantic grounding remains unreliable. Live dashboard generation remains unverified.
 
 ## Release boundary
 

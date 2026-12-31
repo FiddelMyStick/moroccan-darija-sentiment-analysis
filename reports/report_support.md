@@ -61,7 +61,7 @@ The live Ubuntu 0.3.0 demo returned 20 predictions. The selected model gave 9 po
 
 ## Optional extension
 
-The 0.5.0 feature branch adds optional themes to the API and dashboard. The CLI in `experiments/rag_summary.py` retrieves representative comments and requests themes with evidence IDs from a local llama.cpp chat server. Numeric percentages remain the classifier's responsibility. Live Qwen tests passed on four synthetic examples, but a real 20-row export produced poorly grouped themes even after prompt revision. The model also generated Chinese themes when no output language was specified. Citation ID validation does not verify semantic support. Integrated dashboard validation remains outstanding.
+The 0.5.0 feature branch adds optional themes to the API and dashboard. The CLI in `experiments/rag_summary.py` retrieves representative comments and requests themes with evidence IDs from a local llama.cpp chat server. Numeric percentages remain the classifier's responsibility. The latest real 20-row export requested English successfully. C002 and C004 were reasonably grouped as praise, but C007 was wrongly described as appreciation despite criticizing schools and network service. C005 was assigned a corruption theme although its main subject is historical and ethnic identity. Citation ID validation does not verify semantic support. Integrated dashboard validation remains outstanding.
 
 ## Serving and operations
 

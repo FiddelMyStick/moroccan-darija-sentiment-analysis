@@ -49,3 +49,22 @@
 - Added `experiments/explain_tfidf.py` for logistic baseline feature contributions. A local run predicted negative for the illustrative phrase “هاد الشرح زوين بزاف”. This is a baseline diagnostic, not an explanation of the fine-tuned model.
 - Added `docs/service-contract.md` for API clients. Updated the handoff to reflect the user's stateless-service preference and the development deadline.
 - All 44 tests and Ruff passed on Legion. Changes remain local pending review and release validation. The security layer and final remote deployment remain unverified.
+
+### Session handoff
+
+- Rewrote `docs/next-session-handoff.md` with the latest pushed development commit, reading order, verified evidence, remaining work and the user's report ownership preference.
+- The user reports `darija-sentiment-0.4.0-best.zip` is in the VM home directory. Its current contents and checksum were not inspected. Preserve the existing working demo.
+
+### Handoff continuation
+
+- Read the complete current handoff and the Markdown files it names in the listed order. Reviewed root project/course notes, architecture, API, build, RAG, supervisor plan, work log and report evidence.
+- Rechecked the local feature branch `feature/0.5.0-rag-dashboard` at `f35bef2`. The only local modifications are `docs/next-session-handoff.md` and this work log.
+- Reran `python -m pytest -q` in the project `.venv`: 44 passed. Ruff passed for `darija_sentiment dashboard experiments tests`.
+- The next external validation is the integrated dashboard and 0.5.0 packaging.
+- Installed GitHub CLI 2.108.0 with WinGet on Legion. A public API query was rate-limited. The user authenticated through GitHub CLI on Legion and reported the feature branch's latest Actions run, ID `52938227917`, succeeded in 2m52s.
+- The user ran the English-theme RAG test on Elucidator. Qwen returned English. C007 was inaccurately called appreciation for local beauty despite criticizing schools and network service. C005 was assigned a corruption theme despite its main historical and ethnic-identity subject. Output-language selection works on this sample; semantic grounding remains unreliable. Dashboard integration is still unverified.
+- The VM archive listing confirms `darija-sentiment-0.4.0-best.zip` contains `darija-sentiment-0.4.0-best.tar.gz` and `compose.best.yaml`; SHA-256 is `dfb5049f17bfeb95b8433f1ed3679ad61eef18e4038073955726a93329d16fe0`. The 0.4.0 best-model API and dashboard are running on 8005/8505. VM also reports 0.2.0, 0.2.1 and 0.3.1 demo containers running on 8002/8502, 8003/8503 and 8004/8504. No containers were changed.
+- Clarified that GitHub CLI is installed on Legion. Elucidator does not have `gh`. The user initially ran the authentication command on Elucidator, then successfully authenticated from Legion. The displayed token was redacted.
+- The user reported GitHub Actions run `52938227917` for commit `f35bef2` succeeded in 2m52s.
+- The user ran the English-theme RAG check on Elucidator. The output was English, with valid evidence IDs. C007 was incorrectly framed as appreciation despite criticizing schools and network service. C005's corruption theme did not match its main historical and ethnic-identity content. Language selection works for this run; theme grounding remains unreliable. Keep RAG experimental and validate dashboard integration separately.
+- Inspected the already-open Remote Desktop window from Legion to Elucidator at its Tailscale address. The desktop was visible with the completed RAG output in PowerShell. Computer-use instructions allow visual inspection but prohibit entering commands in Windows terminal apps, so no remote input or machine changes were made.
