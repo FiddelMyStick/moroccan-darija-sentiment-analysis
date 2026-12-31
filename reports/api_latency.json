@@ -1,0 +1,33 @@
+{
+  "scope": "FastAPI TestClient direct-text request; includes app preprocessing, inference, response serialization and test-client overhead. Excludes process/model startup, network sockets, YouTube and optional LLM.",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "threads": 4,
+  "warmup_requests_per_batch": 1,
+  "measured_requests_per_batch": 5,
+  "results": [
+    {
+      "batch_size": 1,
+      "mean_request_ms": 222.79660000058357,
+      "median_request_ms": 223.15959999104962,
+      "p95_request_ms": 228.61020000709686,
+      "mean_ms_per_comment": 222.79660000058357,
+      "selected_model": "marbert_finetuned/head"
+    },
+    {
+      "batch_size": 8,
+      "mean_request_ms": 337.8926000033971,
+      "median_request_ms": 344.83129999716766,
+      "p95_request_ms": 352.2079000103986,
+      "mean_ms_per_comment": 42.23657500042464,
+      "selected_model": "marbert_finetuned/head"
+    },
+    {
+      "batch_size": 32,
+      "mean_request_ms": 762.2068600030616,
+      "median_request_ms": 752.0546000014292,
+      "p95_request_ms": 799.4293000083417,
+      "mean_ms_per_comment": 23.818964375095675,
+      "selected_model": "marbert_finetuned/head"
+    }
+  ]
+}

@@ -28,3 +28,4 @@ reports/*
 !reports/course_delivery_checklist.md
 !reports/prediction_latency.json
 !reports/drift_demo.json
+!reports/api_latency.json

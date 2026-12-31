@@ -30,31 +30,35 @@ Canonical annotations are under `data/annotations/`, with anonymized annotator I
 
 - Legion is the development machine with GTX 1660 Ti, Conda environments including `torch_gpu`, and the project `.venv` used for tests. The fine-tuned checkpoint exists locally under `artifacts/experiments/marbert_finetuned/model`.
 - Elucidator is the tower with RTX 5070 Ti and MSYS2 llama.cpp. Qwen2.5-7B-Instruct Q4 was tested locally at `http://127.0.0.1:8080` with alias `local-model`. Loopback refers to the calling machine. A checkout and CSV exist at `C:\Users\Elucidator\Desktop\darija-rag-check` on the tower.
-- The Ubuntu VM has Docker Compose, about 99 GB root disk and LAN address 192.168.1.26. I can run commands there and paste results. The 0.4.0 best-model image was previously loaded and the dashboard worked on ports 8005/8505. This best-only image has one model. Earlier 0.3.1 had ten. Current container status should be checked before assuming it is still running.
-- I just reported that `darija-sentiment-0.4.0-best.zip` is already in the VM home directory. Its contents and checksum have not been inspected in this session. Do not assume the ZIP is a source bundle or a Docker image. First ask me for a short archive listing if needed, then distinguish the downloadable Actions artifact from the contained `*.tar.gz` image and `compose.best.yaml`. Preserve the working demo.
+- The Ubuntu VM has Docker Compose, about 99 GB root disk and LAN address 192.168.1.26. The user previously reported the 0.4.0 best-model dashboard on ports 8005/8505 and older demos on 8002–8004/8502–8504. Do not assume current status without the user's latest `docker compose ps` output. Preserve existing demos.
+- The older VM ZIP `darija-sentiment-0.4.0-best.zip` was inspected: it contains a Docker image tarball and `compose.best.yaml`, SHA-256 `dfb5049f17bfeb95b8433f1ed3679ad61eef18e4038073955726a93329d16fe0`.
+- The new 0.5.0 image artifact is staged on Legion at `release/darija-demo-0.5.0/`. The tarball SHA-256 is `C6F784BAD53A1F57B16BDF701656C32029BAC585AED047D625246C8232B6E034`. It has not yet been copied to or loaded on the VM.
 
 ## Repository and release state
 
-Public repo is https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis . Main is the stable 0.4.0 baseline. The last pushed development branch is `feature/0.5.0-rag-dashboard` at `a8e3f97`. GitHub Actions run `52938227917` for code commit `f35bef2` passed. Historical `snapshot-v*` tags are reconstructed anonymized source snapshots, not original commits.
+Public repo is https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis . Main is the stable 0.4.0 baseline. The last pushed development branch is `feature/0.5.0-rag-dashboard` at `5818929`. GitHub Actions run `52946146386` built and smoke-tested the 0.5.0 image, and Project tests run `52946110953` passed. Historical `snapshot-v*` tags are reconstructed anonymized source snapshots, not original commits.
 
-The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-model demo image` workflow accepts the bundle URL and SHA-256, builds and smoke-tests the image, and exports a temporary Actions artifact. A local change now adds a validated semantic-version input for a 0.5.0 image. This change is not pushed or CI-validated yet. Regular CI tests source and builds a development image without weights. Registry publishing and deployment from a registry remain incomplete. Do not call a temporary artifact a published registry image.
+The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-model demo image` workflow now accepts a semantic-version input, downloads the model with SHA-256 verification, builds and smoke-tests the image, and exports a temporary Actions artifact. The 0.5.0 artifact is downloaded locally to `release/darija-demo-0.5.0/`, with its tar archive SHA-256 recorded in `docs/work-log.md`. It is not yet loaded on the VM. Regular CI tests source and builds a development image without weights. Registry publishing and deployment from a registry remain incomplete. Do not call a temporary artifact a published registry image.
 
 ## Latest work and evidence
 
 - The 0.5.0 feature branch adds optional RAG to the API and dashboard. Retrieval uses character TF-IDF similarity to each predicted class centroid, selecting up to four comments per class. The LLM generates themes with evidence IDs. The classifier determines percentages. Invalid IDs are rejected, but semantic correctness is not guaranteed.
 - Qwen passed a four-example synthetic check. The user ran the updated CLI with English on a real 20-row export. The output language was English. C002 and C004 were reasonably grouped as praise, but C007 was incorrectly described as appreciation despite complaining about schools and network service. C005 received a corruption theme despite its main historical and ethnic-identity topic. RAG remains experimental. Integrated dashboard validation is pending.
 - `experiments/benchmark_prediction.py` measured local fine-tuned inference on Legion CPU with four Torch threads, one warmup and five repetitions. Means were 39.3 ms for 1 comment, 104.0 ms for 8 and 305.6 ms for 32. See `reports/prediction_latency.json`. Startup, HTTP, YouTube and LLM time are excluded.
+- `experiments/benchmark_api.py` measured local direct-text API requests through FastAPI TestClient with the full model registry. The rerun means were 222.8 ms for 1 comment, 337.9 ms for 8 and 762.2 ms for 32. See `reports/api_latency.json`. The benchmark excludes process startup, network sockets, YouTube and LLM.
 - `experiments/monitoring_demo.py` exercised the drift rules with synthetic reference-like and shifted summaries. Results are in `reports/drift_demo.json`. The shifted scenario flagged length, script and positive-rate changes. These are simulated data.
 - `experiments/explain_tfidf.py` decomposes the TF-IDF logistic baseline's score into intercept and feature contributions. This is a baseline explanation and does not explain MARBERT's decision. A local illustrative positive phrase was classified negative by the baseline.
-- Local verification passed 44 tests and Ruff. GitHub Actions run `52938227917` on commit `f35bef2` passed in 2m52s, as reported by the user.
+- The current local suite passed 44 tests and Ruff after adding the API benchmark helper. The API benchmark was rerun with four Torch threads, one warmup and five repetitions; its result is in `reports/api_latency.json`.
+- GitHub Actions run `52946146386` built and smoke-tested the 0.5.0 best-model image. Project tests run `52946110953` passed. These runs correspond to the version-aware workflow commit `5818929`.
 
 ## Next development steps
 
-1. Review integrated API/dashboard behavior and determine whether RAG stays opt-in experimental or is excluded from the 0.5.0 demo. Keep the groundedness failures in the documentation.
-2. Measure end-to-end direct-text API latency separately from the model-only benchmark. Record sample size, repetitions and scope. Then run the 0.5.0 build and smoke-test flow.
-3. Validate and push the local versioned 0.5.0 image workflow. Run it using the existing checkpoint bundle. Check health, direct text, video if configured, CSV and optional-summary fallback. Keep the existing VM demos running until the new image is validated. Registry publishing remains a separate incomplete requirement.
-4. Recheck GitHub Actions after future commits. The latest known feature run is `52938227917` and passed.
-5. Ask me to update the tower's feature checkout only if new RAG code changes. A previous English-language CLI check is complete. Review themes against cited evidence and disclose the observed failures. Suggested PowerShell commands on Elucidator when another check is needed
+1. Keep RAG opt-in and label its generated themes experimental. The user may ask Gemini to work on a narrowly scoped groundedness improvement; require a proposed patch and evidence, and retain the known C007/C005 failures unless a real recheck overturns them.
+2. Copy `release/darija-demo-0.5.0/darija-sentiment-0.5.0-best.tar.gz` and `compose.best.yaml` from Legion to a new VM directory. Verify the tarball SHA-256 above, load it, and launch on ports 8006/8506 without stopping existing demos. Check health, direct text and CSV. Test YouTube only if a key is already configured. Keep optional RAG disabled unless the API container has a validated reachable LLM endpoint. Registry publishing remains incomplete.
+3. The GitHub build and smoke test are already complete; don't rerun unless code or workflow changes. After any further commit, check its Actions run. Latest known runs: image build `52946146386`, Project tests `52946110953`.
+4. The local direct-text API benchmark is complete. Current timings and scope are in `reports/api_latency.json`; do not describe TestClient timings as network latency.
+5. The user reports a GUI RDP session to Elucidator is available from Legion. Use it only for visual observation; the current tool instructions prohibit typing terminal commands into Windows apps. Ask the user to run commands and paste outputs. Never request credentials in chat.
+6. The user can run this on Elucidator if another CLI RAG check is needed:
 
    ```powershell
    cd "$env:USERPROFILE\Desktop\darija-rag-check"
@@ -63,8 +67,8 @@ The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-mo
    Get-Content -Raw -Encoding UTF8 real-rag-result.json
    ```
 
-6. Keep the service stateless. The user intends a final VM demo over existing Tailscale after development. Do not claim public readiness or a completed security assessment.
-7. Update `docs/work-log.md`, `reports/report_support.md`, `reports/course_delivery_checklist.md` and the handoff with exact commands, outcomes, versions, limitations and outstanding work. Give colleagues evidence for architecture, data, metrics, costs, drift, latency, explainability and RAG. Report and presentation writing belong to them.
+7. Keep the service stateless. The user intends a final VM demo over existing Tailscale after development. Do not claim public readiness or a completed security assessment.
+8. Update `docs/work-log.md`, `reports/report_support.md`, `reports/course_delivery_checklist.md` and this handoff with exact commands, outcomes, versions, limitations and remaining work. Give colleagues evidence for architecture, data, metrics, costs, drift, latency, explainability and RAG. Report and presentation writing belong to them.
 
 ## Working style
 

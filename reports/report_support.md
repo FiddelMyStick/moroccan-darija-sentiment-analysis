@@ -75,6 +75,8 @@ See `docs/supervisor-delivery-plan.md` for the presentation requirements, cost d
 
 The CPU benchmark in `reports/prediction_latency.json` measured local fine-tuned inference on Legion using four Torch threads, one warmup and five repetitions. Mean times were 39.3 ms for one comment, 104.0 ms for eight and 305.6 ms for 32. These exclude model loading, HTTP, YouTube and LLM calls. Results may vary by machine and input.
 
+The API benchmark in `reports/api_latency.json` measured local direct-text requests through FastAPI's TestClient with the full model registry. With four Torch threads, one warmup and five repetitions, mean request times were 222.8 ms for one comment, 337.9 ms for eight and 762.2 ms for 32. It includes preprocessing, prediction, API logging, response serialization and TestClient overhead. It excludes process startup, network sockets, YouTube and optional LLM calls.
+
 `reports/drift_demo.json` shows synthetic reference-like and shifted summaries passed to the drift checker. The shifted example flags length, script and positive-rate changes. This illustrates the method and does not establish real production drift.
 
 `experiments/explain_tfidf.py` decomposes the logistic baseline's score into an intercept and feature contributions. A positive example was classified negative by this baseline in a local run. Feature contributions describe the linear baseline only. Model voting and cited RAG themes do not explain the fine-tuned transformer's internal decision.
