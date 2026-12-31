@@ -35,9 +35,9 @@ Canonical annotations are under `data/annotations/`, with anonymized annotator I
 
 ## Repository and release state
 
-Public repo is https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis . Main is the stable 0.4.0 baseline. The last pushed development branch is `feature/0.5.0-rag-dashboard` at `f35bef2`. Verify current status and CI. Historical `snapshot-v*` tags are reconstructed anonymized source snapshots, not original commits.
+Public repo is https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis . Main is the stable 0.4.0 baseline. The last pushed development branch is `feature/0.5.0-rag-dashboard` at `a8e3f97`. GitHub Actions run `52938227917` for code commit `f35bef2` passed. Historical `snapshot-v*` tags are reconstructed anonymized source snapshots, not original commits.
 
-The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-model demo image` workflow accepts the bundle URL and SHA-256, builds and smoke-tests the image, and exports a temporary Actions artifact. The current workflow hardcodes 0.4.0. Regular CI tests source and builds a development image without weights. Registry publishing and deployment from a registry remain incomplete. Do not call a temporary artifact a published registry image.
+The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-model demo image` workflow accepts the bundle URL and SHA-256, builds and smoke-tests the image, and exports a temporary Actions artifact. A local change now adds a validated semantic-version input for a 0.5.0 image. This change is not pushed or CI-validated yet. Regular CI tests source and builds a development image without weights. Registry publishing and deployment from a registry remain incomplete. Do not call a temporary artifact a published registry image.
 
 ## Latest work and evidence
 
@@ -52,7 +52,7 @@ The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-mo
 
 1. Review integrated API/dashboard behavior and determine whether RAG stays opt-in experimental or is excluded from the 0.5.0 demo. Keep the groundedness failures in the documentation.
 2. Measure end-to-end direct-text API latency separately from the model-only benchmark. Record sample size, repetitions and scope. Then run the 0.5.0 build and smoke-test flow.
-3. Prepare the versioned 0.5.0 image workflow using the existing checkpoint bundle. Check health, direct text, video if configured, CSV and optional-summary fallback. Keep the existing VM demos running until the new image is validated. Registry publishing remains a separate incomplete requirement.
+3. Validate and push the local versioned 0.5.0 image workflow. Run it using the existing checkpoint bundle. Check health, direct text, video if configured, CSV and optional-summary fallback. Keep the existing VM demos running until the new image is validated. Registry publishing remains a separate incomplete requirement.
 4. Recheck GitHub Actions after future commits. The latest known feature run is `52938227917` and passed.
 5. Ask me to update the tower's feature checkout only if new RAG code changes. A previous English-language CLI check is complete. Review themes against cited evidence and disclose the observed failures. Suggested PowerShell commands on Elucidator when another check is needed
 

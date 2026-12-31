@@ -6,6 +6,8 @@ The regular CI job tests the source and builds a development image. That image d
 
 The optional 0.4.0 best-model build uses only the fine-tuned MARBERT checkpoint. Its image contains the application, tokenizer, checkpoint and metrics. It supports prediction and CSV export with one model. Multi-model comparison requires the full demo.
 
+The 0.5.0 candidate uses the same verified fine-tuned checkpoint bundle and adds the optional RAG code. Theme generation stays opt-in and needs an LLM endpoint reachable from the API container. Its grounding errors mean this feature remains experimental.
+
 ## Prepare the checkpoint bundle
 
 On the machine with the trained checkpoint, from the project root
@@ -18,23 +20,22 @@ This creates a ZIP and a matching `.zip.sha256` file. The ZIP is a model asset a
 
 ## Build on GitHub
 
-1. After the 0.4.0 branch is merged, attach the model ZIP to a GitHub Release. Keep its SHA-256 value from the companion file.
-2. Open **Actions**, select **Build best-model demo image**, and run the workflow on the desired version.
-3. Enter the public model ZIP URL and its SHA-256 value.
-4. The workflow builds and smoke-tests the image, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image.
+1. Open **Actions**, select **Build best-model demo image**, and run it on the feature branch.
+2. Set the semantic version, defaulting to `0.5.0`, and enter the public model ZIP URL and its SHA-256 value. The existing verified 0.4.0 model bundle can be reused.
+3. The workflow checks the version, builds and smoke-tests `darija-sentiment:<version>-best`, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image and `compose.best.yaml`.
 
-The workflow requires a model bundle URL. It has not been run against a published checkpoint yet. It does not publish an image to a container registry.
+The manually triggered workflow does not publish an image to a container registry. The VM already has Docker and runs prior demo versions on ports 8002–8005 and 8502–8505. Start a new demo on unused ports, such as 8006 and 8506, after checking the live VM status. Keep the existing demos intact while validating.
 
 ## Run the downloaded image
 
-After downloading and extracting the Actions artifact, load the image on the Docker machine
+After downloading and extracting the Actions artifact on the VM, load the image
 
 ```bash
-gzip -dc darija-sentiment-0.4.0-best.tar.gz | docker load
-docker compose -f compose.best.yaml up -d --no-build
+gzip -dc darija-sentiment-0.5.0-best.tar.gz | docker load
+API_PORT=8006 DASHBOARD_PORT=8506 docker compose -f compose.best.yaml up -d --no-build
 ```
 
-The default API and dashboard ports are 8000 and 8501. Video fetching also requires the deployment's YouTube key. Use different ports when another demo is running.
+The API and dashboard default to ports 8000 and 8501. Video fetching also requires the deployment's YouTube key. The optional LLM summary needs `LLM_BASE_URL` and `LLM_MODEL` configured for the API service. The VM image has no LLM endpoint configured by default, so leave summary generation off there unless a separately validated endpoint is available.
 
 ## Version history
 

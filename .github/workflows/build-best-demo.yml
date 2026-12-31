@@ -3,6 +3,11 @@ name: Build best-model demo image
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: Semantic version for the exported demo image
+        required: true
+        default: '0.5.0'
+        type: string
       model_bundle_url:
         description: Public URL of the fine-tuned model bundle ZIP
         required: true
@@ -17,6 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate version and derive image names
+        id: version
+        env:
+          IMAGE_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$IMAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must use MAJOR.MINOR.PATCH, for example 0.5.0" >&2
+            exit 1
+          fi
+          echo "image_tag=darija-sentiment:$IMAGE_VERSION-best" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=darija-sentiment-$IMAGE_VERSION-best" >> "$GITHUB_OUTPUT"
+          echo "archive_name=darija-sentiment-$IMAGE_VERSION-best.tar.gz" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -28,15 +45,22 @@ jobs:
           curl --fail --location --output "$RUNNER_TEMP/model.zip" "$MODEL_URL"
           python -m darija_sentiment.model_bundle unpack --archive "$RUNNER_TEMP/model.zip" --sha256 "$MODEL_SHA256"
       - name: Build and test image
+        env:
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
         run: |
-          docker build -f Dockerfile.best -t darija-sentiment:0.4.0-best .
-          docker run --rm darija-sentiment:0.4.0-best python -c "from darija_sentiment.inference import ModelRegistry; r=ModelRegistry(include_finetuned=True); print(r.best, r.predict(['هادشي زوين'])['summary'])"
+          docker build -f Dockerfile.best -t "$IMAGE_TAG" .
+          docker run --rm "$IMAGE_TAG" python -c "from darija_sentiment.inference import ModelRegistry; r=ModelRegistry(include_finetuned=True); print(r.best, r.predict(['هادشي زوين'])['summary'])"
       - name: Export image
-        run: docker save darija-sentiment:0.4.0-best | gzip > darija-sentiment-0.4.0-best.tar.gz
+        env:
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
+          ARCHIVE_NAME: ${{ steps.version.outputs.archive_name }}
+        run: |
+          set -o pipefail
+          docker save "$IMAGE_TAG" | gzip > "$ARCHIVE_NAME"
       - uses: actions/upload-artifact@v4
         with:
-          name: darija-sentiment-0.4.0-best
+          name: ${{ steps.version.outputs.artifact_name }}
           path: |
-            darija-sentiment-0.4.0-best.tar.gz
+            ${{ steps.version.outputs.archive_name }}
             compose.best.yaml
           retention-days: 7

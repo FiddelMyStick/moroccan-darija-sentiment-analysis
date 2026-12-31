@@ -1,6 +1,6 @@
 services:
   api:
-    image: ${DEMO_IMAGE:-darija-sentiment:0.4.0-best}
+    image: ${DEMO_IMAGE:-darija-sentiment:0.5.0-best}
     build:
       context: .
       dockerfile: Dockerfile.best
@@ -15,7 +15,7 @@ services:
       - sentiment-logs:/app/logs
     restart: unless-stopped
   dashboard:
-    image: ${DEMO_IMAGE:-darija-sentiment:0.4.0-best}
+    image: ${DEMO_IMAGE:-darija-sentiment:0.5.0-best}
     command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
     environment:
       API_URL: http://api:8000
