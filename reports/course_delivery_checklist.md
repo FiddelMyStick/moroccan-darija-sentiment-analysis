@@ -12,7 +12,7 @@
 | Prediction monitoring | Implemented | Summary logs and `darija_sentiment/drift.py`; flags use consensus summaries |
 | CI test and image build definitions | Passed | Project tests run `52946110953` and image build/smoke test `52946146386` passed for version-aware commit `5818929` |
 | Automated image publishing and deployment from a published image | Partially complete | The 0.5.0 candidate image built, smoke-tested and exported as a temporary Actions artifact, staged on Legion. VM loading and registry publishing remain pending. |
-| Optional LLM and retrieval | Experimental | Latest live English output still mischaracterized C007 and C005. Dashboard integration needs live validation. |
+| Optional LLM and retrieval | Integrated, experimental | API and dashboard checks passed for off/on, English/French and unavailable-LLM fallback. Themes cite retrieved comments, but outputs omit uncertain cases; the small sample does not prove semantic accuracy. A new image must be built from the current prompt patch. |
 | Presentation and report | In progress | See `docs/supervisor-delivery-plan.md` for the 15-minute demo and 20–30 page report requirements. |
 
 For the course submission, distinguish the live Ubuntu demonstration from uncompleted automation. Review the course addendum and supervisor delivery plan before claiming full compliance.

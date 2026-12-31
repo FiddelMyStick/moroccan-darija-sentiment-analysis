@@ -26,10 +26,14 @@ class RagSummaryTests(unittest.TestCase):
     def test_prompt_treats_predictions_as_fallible(self):
         evidence = [{"id": "C001", "label": "Positive", "text": "الصوت خايب"}]
         messages = make_messages(evidence)
-        self.assertIn("predictions and may be wrong", messages[0]["content"])
-        self.assertIn("Omit comments", messages[0]["content"])
-        self.assertIn("every cited comment", messages[0]["content"])
-        self.assertEqual(json.loads(messages[1]["content"]), evidence)
+        system = messages[0]["content"]
+        user = messages[1]["content"]
+        self.assertIn("noisy classifier", system)
+        self.assertIn("do not infer unstated causes", system)
+        self.assertIn("if it complains or reports problems, omit it completely", system)
+        self.assertIn("every cited comment", system)
+        self.assertIn("<comments_json>", user)
+        self.assertIn('"positive_candidates": [{"id": "C001", "text": "الصوت خايب"}]', user)
 
     def test_retrieval_and_evidence_validation(self):
         with tempfile.TemporaryDirectory() as folder:
