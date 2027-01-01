@@ -22,17 +22,17 @@ This creates a ZIP and a matching `.zip.sha256` file. The ZIP is a model asset a
 
 1. Open **Actions**, select **Build best-model demo image**, and run it on the feature branch.
 2. Set the semantic version, defaulting to `0.5.0`, and enter the public model ZIP URL and its SHA-256 value. The existing verified 0.4.0 model bundle can be reused.
-3. The workflow checks the version, builds and smoke-tests `darija-sentiment:<version>-best`, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image, `compose.best.yaml`, `QUICKSTART.md` and blank `.env.example`. The artifact is temporary and is not a registry publication.
+3. The workflow checks the version, builds and smoke-tests `darija-sentiment:<version>-best`, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image, `compose.best.yaml`, `QUICKSTART.md` and blank `env.example`. The artifact is temporary and is not a registry publication.
 
 The manually triggered workflow does not publish an image to a container registry. The VM already has Docker and runs prior demo versions on ports 8002–8005 and 8502–8505. Start a new demo on unused ports, such as 8006 and 8506, after checking the live VM status. Keep the existing demos intact while validating.
 
 For versions after 0.5.0, set `DEMO_IMAGE` explicitly when starting Compose: the artifact's committed `compose.best.yaml` default remains `darija-sentiment:0.5.0-best`. For example, use `DEMO_IMAGE=darija-sentiment:0.5.2-best` for the 0.5.2 artifact.
 
-The workflow artifact includes `QUICKSTART.md` and a blank `.env.example`, generated from `docs/demo-quickstart.md` and `deployment/env.example`. The real YouTube API key and bearer token are intentionally not included; create a host-local `.env` from the example and keep it private.
+The workflow artifact includes `QUICKSTART.md` and a blank `env.example`, generated from `docs/demo-quickstart.md` and `deployment/env.example`. The real YouTube API key and bearer token are intentionally not included; copy `env.example` to a host-local `.env` and keep it private.
 
 ## Run the downloaded image
 
-For the current 0.5.2 package, extract the downloaded workflow artifact on the VM, create `.env` from `.env.example`, and load the image
+For the current 0.5.2 package, extract the downloaded workflow artifact on the VM, copy `env.example` to `.env`, and load the image
 
 ```bash
 gzip -dc darija-sentiment-0.5.2-best.tar.gz | docker load

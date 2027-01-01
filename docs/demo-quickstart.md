@@ -10,10 +10,10 @@ Extract this ZIP into a new directory on the Ubuntu Docker machine. In that dire
 gzip -dc darija-sentiment-0.5.2-best.tar.gz | docker load
 ```
 
-Create a private local environment file from the example:
+Create a private local environment file from the included template:
 
 ```bash
-cp .env.example .env
+cp env.example .env
 chmod 600 .env
 nano .env
 ```
