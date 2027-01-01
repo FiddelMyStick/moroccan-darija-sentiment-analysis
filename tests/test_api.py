@@ -19,6 +19,20 @@ class FakeRegistry:
 
 
 class ApiTests(unittest.TestCase):
+    def test_configured_bearer_token_protects_api_and_stats(self):
+        with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
+              patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
+              patch("darija_sentiment.api.LOG_DIR", Path(directory)),
+              patch.dict(environ, {"API_BEARER_TOKEN": "test-service-token"}),
+              TestClient(app) as client):
+            self.assertEqual(client.get("/health").status_code, 200)
+            self.assertEqual(client.post("/v1/predict", json={"comments": ["زوين"]}).status_code, 401)
+            self.assertEqual(client.get("/stats").status_code, 401)
+            headers = {"Authorization": "Bearer test-service-token"}
+            self.assertEqual(client.post("/v1/predict", json={"comments": ["زوين"]},
+                                         headers=headers).status_code, 200)
+            self.assertEqual(client.get("/stats", headers=headers).status_code, 200)
+
     def test_optional_summary_does_not_block_predictions(self):
         with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
               patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
@@ -72,6 +86,21 @@ class ApiTests(unittest.TestCase):
             response = client.post("/v1/predict", json={"video": "https://youtu.be/CWecwbiF-3Y", "limit": 5})
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json()["predictions"][0]["comment"], "زوين")
+
+    def test_request_youtube_key_overrides_server_key_without_logging_it(self):
+        page = {"items": [{"snippet": {"topLevelComment": {"id": "one", "snippet": {"textDisplay": "زوين"}}}}]}
+        with (tempfile.TemporaryDirectory(dir=ROOT) as directory,
+              patch("darija_sentiment.api.ModelRegistry", return_value=FakeRegistry()),
+              patch("darija_sentiment.api.LOG_DIR", Path(directory)),
+              patch("darija_sentiment.api.youtube_key", return_value="server-key"),
+              patch("darija_sentiment.api.youtube_page", return_value=page) as youtube_page,
+              TestClient(app) as client):
+            response = client.post("/v1/predict", json={"video": "https://youtu.be/CWecwbiF-3Y"},
+                                   headers={"X-YouTube-API-Key": "caller-key"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(youtube_page.call_args.args[0], "caller-key")
+            log_text = (Path(directory) / "predictions.jsonl").read_text(encoding="utf-8")
+            self.assertNotIn("caller-key", log_text)
 
     def test_health_prediction_and_validation(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as directory, \

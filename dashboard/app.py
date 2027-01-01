@@ -24,6 +24,13 @@ with live:
     mode = st.radio("Input type", ["YouTube video", "Comments"], horizontal=True)
     value = st.text_area("Video URL or ID" if mode == "YouTube video" else "One comment per line")
     limit = st.number_input("Maximum video comments", min_value=1, max_value=500, value=100)
+    caller_youtube_key = ""
+    if mode == "YouTube video":
+        caller_youtube_key = st.text_input(
+            "YouTube API key (optional per-request override)",
+            type="password",
+            help="Leave blank to use the server's configured key. This value is sent only with this request.",
+        ).strip()
     want_summary = st.checkbox("Generate optional LLM theme summary", value=False)
     theme_language = "en"
     if want_summary:
@@ -33,8 +40,14 @@ with live:
                    else {"comments": value.splitlines()})
         payload["generate_summary"] = want_summary
         payload["theme_language"] = theme_language
+        headers = {"Content-Type": "application/json"}
+        api_token = os.environ.get("API_BEARER_TOKEN", "").strip()
+        if api_token:
+            headers["Authorization"] = f"Bearer {api_token}"
+        if mode == "YouTube video" and caller_youtube_key:
+            headers["X-YouTube-API-Key"] = caller_youtube_key
         request = Request(api_url + "/v1/predict", data=json.dumps(payload).encode("utf-8"),
-                          headers={"Content-Type": "application/json"})
+                          headers=headers)
         try:
             with st.spinner("Fetching and analyzing comments…"), urlopen(request, timeout=180) as response:
                 result = json.load(response)

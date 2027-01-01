@@ -6,9 +6,11 @@ services:
       dockerfile: Dockerfile.best
     environment:
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      API_BEARER_TOKEN: ${API_BEARER_TOKEN:-}
       INCLUDE_FINETUNED: "1"
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-45}
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
@@ -19,6 +21,7 @@ services:
     command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
     environment:
       API_URL: http://api:8000
+      API_BEARER_TOKEN: ${API_BEARER_TOKEN:-}
     ports:
       - "${DASHBOARD_PORT:-8501}:8501"
     depends_on:

@@ -1,12 +1,25 @@
 """Retrieve comment evidence and generate optional, cited themes."""
 
 import json
+import os
 from urllib.request import Request, urlopen
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 GROUPS = ("Positive", "Negative")
 THEME_LANGUAGES = {"en": "English", "fr": "French"}
+DEFAULT_LLM_TIMEOUT_SECONDS = 45.0
+
+
+def llm_timeout_seconds():
+    """Read a bounded LLM request timeout; use 45 seconds for invalid settings."""
+    try:
+        value = float(os.environ.get("LLM_TIMEOUT_SECONDS", DEFAULT_LLM_TIMEOUT_SECONDS))
+    except (TypeError, ValueError):
+        return DEFAULT_LLM_TIMEOUT_SECONDS
+    if not 1 <= value <= 300:
+        return DEFAULT_LLM_TIMEOUT_SECONDS
+    return value
 
 
 def prediction_evidence(predictions):
@@ -108,7 +121,7 @@ def summarize(evidence, base_url, model, language="en"):
                "response_format": {"type": "json_object"}}
     request = Request(base_url.rstrip("/") + "/v1/chat/completions", data=json.dumps(payload).encode("utf-8"),
                       headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=120) as response:
+    with urlopen(request, timeout=llm_timeout_seconds()) as response:
         body = json.load(response)
     content = body["choices"][0]["message"]["content"]
     return validate_summary(json.loads(content), evidence)

@@ -2,11 +2,13 @@ import io
 import json
 import tempfile
 import unittest
+from os import environ
 from pathlib import Path
 from unittest.mock import patch
 
 from darija_sentiment.rag import (
     generate_summary,
+    llm_timeout_seconds,
     make_messages,
     prediction_evidence,
     retrieve,
@@ -54,8 +56,14 @@ class RagSummaryTests(unittest.TestCase):
         evidence = [{"id": "C001", "label": "Positive", "text": "زوين"}]
         summary = {"positive": [{"theme": "Praise", "evidence": ["C001"]}], "negative": []}
         response = {"choices": [{"message": {"content": json.dumps(summary)}}]}
-        with patch("darija_sentiment.rag.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
+        with (patch.dict(environ, {"LLM_TIMEOUT_SECONDS": "12.5"}),
+              patch("darija_sentiment.rag.urlopen", return_value=io.BytesIO(json.dumps(response).encode())) as fake):
             self.assertEqual(summarize(evidence, "http://localhost:8080", "test"), summary)
+            self.assertEqual(fake.call_args.kwargs["timeout"], 12.5)
+
+    def test_invalid_llm_timeout_uses_short_default(self):
+        with patch.dict(environ, {"LLM_TIMEOUT_SECONDS": "not-a-number"}):
+            self.assertEqual(llm_timeout_seconds(), 45.0)
 
     def test_llm_can_omit_mislabeled_evidence(self):
         evidence = [{"id": "C001", "label": "Positive", "text": "الصوت خايب"}]

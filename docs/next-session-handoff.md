@@ -74,3 +74,18 @@ The best-model bundle is in the `model-0.4.0` GitHub Release. The `Build best-mo
 ## Working style
 
 Use offline tests and fake LLM responses where appropriate. Distinguish locally verified behavior, user-reported VM results and untested plans. Keep generated summaries optional and predictions usable when generation fails. Do not invent metrics, cost estimates or supervisor requirements. Explain tradeoffs and challenge unnecessary complexity. Ask for physical actions in small numbered steps.
+
+## Current continuation state (0.5.2 work, 2026-12-30)
+
+The user reports that the 0.5.1 VM demo works and shared a plausible RAG screenshot. Treat this as one successful example, not a reliability claim. The evidence table shows cited comments; at least one item is present in the evidence selection but absent from the themes, so coverage remains partial. Preserve RAG as optional and experimental.
+
+Gemini/user reports that Elucidator's llama.cpp server is bound to `192.168.1.201:8080` and the firewall allows only VM `192.168.1.26`; `/v1/models` was 3 ms and a tiny chat completion 60 ms from the API container. The process is not persistent after reboot. User set the VM YouTube key privately and configured `LLM_BASE_URL=http://192.168.1.201:8080`, `LLM_MODEL=local-model`.
+
+Uncommitted implementation underway for version 0.5.2:
+- `API_BEARER_TOKEN` optionally protects `/v1/predict` and `/stats`; `/health` stays public. The dashboard forwards the shared token server-to-server. This is not user identity or per-user quota. If blank, use only a trusted/private network.
+- `X-YouTube-API-Key` overrides the server key for one request; a regression test checks it does not enter prediction logs.
+- `LLM_TIMEOUT_SECONDS` accepts 1–300 seconds, default 45.
+- Compose, docs and the best-demo artifact workflow are being updated. Expected artifact: image tar, Compose, `QUICKSTART.md`, blank `.env.example` generated from tracked `deployment/env.example`.
+- Local tests already run: 47 passed; Ruff passed; `git diff --check` passed. No 0.5.2 CI/build/deployment yet.
+
+Expected 0.5.2 VM ports are 8007 (API) and 8507 (dashboard); preserve all old versions. Review `git diff` and workflow, commit/push, wait for Project tests, then manually dispatch the image build with the verified model bundle URL/hash recorded earlier. Actual `.env` values must stay on VM and never be pasted into chat. Ensure `API_BEARER_TOKEN` matches in API and dashboard; clients send `Authorization: Bearer ...`; caller-owned YouTube keys use `X-YouTube-API-Key`. Keep 0.5.1 available until 0.5.2 passes live validation.

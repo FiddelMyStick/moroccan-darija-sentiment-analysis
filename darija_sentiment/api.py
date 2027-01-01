@@ -1,5 +1,6 @@
 """FastAPI service for local Darija sentiment analysis."""
 
+import hmac
 import json
 import os
 import time
@@ -9,7 +10,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from .baseline import ROOT
@@ -31,6 +32,17 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Moroccan Darija Sentiment", lifespan=lifespan)
+
+
+def require_api_token(authorization: str | None = Header(default=None)):
+    """Require a shared bearer token when one is configured for this service."""
+    expected = os.environ.get("API_BEARER_TOKEN", "").strip()
+    if not expected:
+        return
+    scheme, separator, supplied = (authorization or "").partition(" ")
+    if (scheme.lower() != "bearer" or not separator
+            or not hmac.compare_digest(supplied.strip(), expected)):
+        raise HTTPException(status_code=401, detail="A valid bearer token is required")
 
 
 class PredictionRequest(BaseModel):
@@ -63,7 +75,7 @@ def health():
     return {"status": "ok", "models_loaded": bool(getattr(app.state, "registry", None))}
 
 
-@app.get("/stats")
+@app.get("/stats", dependencies=[Depends(require_api_token)])
 def service_stats():
     with lock:
         return {"requests": stats["requests"], "server_errors": stats["server_errors"],
@@ -71,13 +83,14 @@ def service_stats():
                 "statuses": dict(stats["statuses"])}
 
 
-@app.post("/v1/predict")
-def predict(request: PredictionRequest):
+@app.post("/v1/predict", dependencies=[Depends(require_api_token)])
+def predict(request: PredictionRequest,
+            youtube_api_key_override: str | None = Header(default=None, alias="X-YouTube-API-Key")):
     if (request.comments is None) == (request.video is None):
         raise HTTPException(422, "Provide comments or a video")
     texts = request.comments
     if request.video is not None:
-        key = youtube_key()
+        key = (youtube_api_key_override or "").strip() or youtube_key()
         if not key:
             raise HTTPException(503, "YouTube API key is not configured")
         try:

@@ -6,7 +6,7 @@ The 0.5.0 feature branch adds an opt-in theme summary to the existing prediction
 
 Set `LLM_BASE_URL` to the chat server's origin, without `/v1`, and `LLM_MODEL` to its reported model alias. The API process must be able to reach that origin. The dashboard checkbox is off by default. If configuration or generation fails, predictions remain available.
 
-The reported Elucidator server uses the alias `local-model`. Its `127.0.0.1:8080` address refers to Elucidator itself. A process on another machine needs an address reachable from that process. No remote-access setup is included in this branch.
+The reported Elucidator server uses the alias `local-model`. It listens on `192.168.1.201:8080`, with the Windows Firewall rule restricted to the Ubuntu VM address `192.168.1.26`. The API container reached `/v1/models` in 3 ms and a tiny chat completion in 60 ms in the reported test. llama.cpp is not a Windows service and must be started again after an Elucidator reboot. Keep the unauthenticated LLM endpoint restricted to the VM.
 
 ## Validation
 
