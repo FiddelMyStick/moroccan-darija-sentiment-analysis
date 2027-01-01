@@ -13,6 +13,7 @@ from typing import Literal
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
+from . import __version__
 from .baseline import ROOT
 from .config import youtube_key
 from .inference import ModelRegistry
@@ -31,7 +32,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Moroccan Darija Sentiment", lifespan=lifespan)
+app = FastAPI(title="Moroccan Darija Sentiment", version=__version__, lifespan=lifespan)
 
 
 def require_api_token(authorization: str | None = Header(default=None)):

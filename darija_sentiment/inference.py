@@ -6,10 +6,10 @@ from collections import Counter
 import joblib
 
 from .baseline import ROOT
+from .paths import ENCODER, MODELS
 from .presentation import summarize_labels
 from .representations import ArabicEncoder, FineTunedEncoder, LogitClassifier
 from .text import clean_text
-from .train_models import ENCODER, MODELS
 
 
 class ModelRegistry:

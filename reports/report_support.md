@@ -1,5 +1,7 @@
 # Project report support
 
+The 1.0.0 source reorganizes offline tools and retains the existing model and serving behavior. The validated VM image is 0.5.2. Its best-model image contains the fine-tuned MARBERT classifier. The full comparison setup described below contains ten models. Check `reports/final_acceptance.md` for the current release status.
+
 ## Objective
 
 Build a file-based Moroccan Darija sentiment application. A user enters a YouTube URL or ID, selects a comment limit and receives positive/negative predictions, a video-level summary, model comparisons and a CSV export. Direct text input is also supported.

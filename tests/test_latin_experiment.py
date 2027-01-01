@@ -1,6 +1,6 @@
 import unittest
 
-from darija_sentiment.latin_experiment import compare, normalize_latin
+from darija_sentiment.research.latin_experiment import compare, normalize_latin
 
 
 class LatinExperimentTests(unittest.TestCase):

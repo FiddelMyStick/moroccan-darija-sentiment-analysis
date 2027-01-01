@@ -11,19 +11,17 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import LinearSVC
 
-from .baseline import ROOT, metrics
-from .dataset import prepare
-from .representations import (
+from darija_sentiment.baseline import metrics
+from darija_sentiment.data_tools.dataset import prepare
+from darija_sentiment.paths import ENCODER, MODELS
+from darija_sentiment.representations import (
     ENCODER_NAME,
     ArabicEncoder,
     Word2VecFeatures,
     download_encoder,
     tfidf_features,
 )
-from .text import clean_text
-
-MODELS = ROOT / "artifacts/models"
-ENCODER = ROOT / "artifacts/encoders/marbertv2"
+from darija_sentiment.text import clean_text
 
 
 def classifiers():

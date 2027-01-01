@@ -1,5 +1,9 @@
 # Project milestones
 
+## 1.0.0 release preparation
+
+Grouped dataset tools, training and research under separate packages. The serving entry points and model representation paths remain stable. The release workflow supports a `v1.0.0` tag and exports the best-model image with its guide and environment template. See the work log for build and deployment evidence.
+
 ## Baseline
 
 - Consolidated labeled sources and added reproducible, deduplicated evaluation splits.

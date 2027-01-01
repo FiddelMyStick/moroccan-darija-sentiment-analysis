@@ -6,11 +6,15 @@ from collections import Counter
 from itertools import zip_longest
 from pathlib import Path
 
-from .baseline import ROOT, normalize, read_rows
-from .config import youtube_key
-from .dataset import NAMES
-from .label_collection import arabic_candidate, channel_videos, fingerprint
-from .youtube import fetch_comments, youtube_page
+from darija_sentiment.baseline import ROOT, normalize, read_rows
+from darija_sentiment.config import youtube_key
+from darija_sentiment.data_tools.dataset import NAMES
+from darija_sentiment.data_tools.label_collection import (
+    arabic_candidate,
+    channel_videos,
+    fingerprint,
+)
+from darija_sentiment.youtube import fetch_comments, youtube_page
 
 CHANNELS = {
     "Le360": "UCGYE6-D0--78oXa4wDiOk6g",

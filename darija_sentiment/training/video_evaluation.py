@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sklearn.model_selection import GroupKFold
 
-from .baseline import ROOT, make_model, metrics, normalize, read_rows
+from darija_sentiment.baseline import ROOT, make_model, metrics, normalize, read_rows
 
 
 def grouped_examples(rows):

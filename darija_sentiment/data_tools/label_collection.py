@@ -8,9 +8,9 @@ import re
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
-from .baseline import ROOT, normalize, read_rows
-from .config import youtube_key
-from .youtube import fetch_comments, youtube_page, youtube_request
+from darija_sentiment.baseline import ROOT, normalize, read_rows
+from darija_sentiment.config import youtube_key
+from darija_sentiment.youtube import fetch_comments, youtube_page, youtube_request
 
 
 def arabic_candidate(text):

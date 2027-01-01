@@ -2,11 +2,11 @@
 
 | Area | Status | Evidence |
 |---|---|---|
-| File-based data preparation | Complete | `darija_sentiment/dataset.py`, `reports/dataset_manifest.json` |
-| Model training and comparison | Complete | `darija_sentiment/train_models.py`, `reports/model_comparison.md` |
+| File-based data preparation | Complete | `darija_sentiment/data_tools/dataset.py`, `reports/dataset_manifest.json` |
+| Model training and comparison | Complete | `darija_sentiment/training/train_models.py`, `reports/model_comparison.md` |
 | Fine-tuning and evaluation | Complete | `reports/finetune_comparison.md`, `reports/validation_diagnostics.json` |
-| Local experiment tracking | Implemented and run | `darija_sentiment/track_runs.py`, `mlflow.db`; fine-tuned metrics recorded |
-| Automated tests and lint | Passed locally and CI for pushed changes | 47 tests and Ruff passed locally after adding optional API bearer auth, per-request YouTube keys and configurable LLM timeout. User obtained the corrected workflow artifact after the packaging fix. |
+| Local experiment tracking | Implemented and run | `darija_sentiment/training/track_runs.py`, `mlflow.db`; fine-tuned metrics recorded |
+| Automated tests and lint | Prior baseline passed; 1.0.0 CI pending | 47 tests and Ruff passed locally for the 0.5.2 implementation. Ruff and static module parsing passed for the 1.0.0 reorganization. Check the release branch CI result before acceptance. |
 | API and dashboard | Verified on Ubuntu and over Tailscale | User verified 0.5.2 health, unauthenticated 401/authenticated 200, and dashboard RAG output. Legion reached 8007/8507 on VM Tailscale IP; dashboard port on VM LAN IP failed. |
 | Portable Docker package | Verified through 0.5.2 | User loaded `darija-sentiment:0.5.2-best` on Ubuntu and `/health` returned `{"status":"ok","models_loaded":true}`. API/dashboard run at Tailscale-bound 8007/8507 alongside older demos. |
 | Prediction monitoring | Implemented | Summary logs and `darija_sentiment/drift.py`; flags use consensus summaries |

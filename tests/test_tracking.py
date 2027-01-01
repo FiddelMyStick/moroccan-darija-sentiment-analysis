@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from darija_sentiment.track_runs import track_finetuned
+from darija_sentiment.training.track_runs import track_finetuned
 
 
 class TrackingTests(unittest.TestCase):

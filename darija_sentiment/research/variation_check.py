@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .baseline import ROOT
+from darija_sentiment.baseline import ROOT
 
 # Hand-written examples for diagnostics only. These are not training data.
 PAIRS = (
@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/variation_smoke.json")
     args = parser.parse_args()
-    from .representations import FineTunedEncoder
+    from darija_sentiment.representations import FineTunedEncoder
 
     encoder = FineTunedEncoder(ROOT / "artifacts/experiments/marbert_finetuned/model", device="cpu")
     rows = examples()

@@ -9,8 +9,8 @@ import json
 import re
 from pathlib import Path
 
-from .baseline import ROOT
-from .variation_check import examples
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.research.variation_check import examples
 
 WORDS = {
     "zwin": "زوين", "zwina": "زوينة", "bzaf": "بزاف", "khayb": "خايب",
@@ -52,7 +52,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/latin_experiment.json")
     args = parser.parse_args()
-    from .representations import FineTunedEncoder
+    from darija_sentiment.representations import FineTunedEncoder
 
     model = FineTunedEncoder(ROOT / "artifacts/experiments/marbert_finetuned/model", device="cpu")
     rows = [r for r in examples() if r["variant"] == "latin"]

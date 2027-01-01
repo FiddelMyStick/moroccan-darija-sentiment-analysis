@@ -1,23 +1,15 @@
-# Final demonstration plan
+# Presentation and demo plan
 
-## Before the demo
+## Preparation
 
-1. Use the working Ubuntu 0.3.0 demo or validate 0.3.1 first using `RELEASE.md`.
-2. Open the dashboard and confirm the chosen video has available comments.
-3. Keep the previously exported CSV as a fallback if YouTube is unavailable.
-4. Have `reports/report_support.md` and `reports/finetune_comparison.md` open.
+Use the validated 0.5.2 deployment until the 1.0.0 artifact passes acceptance. Choose a video with available comments and keep a CSV export as a fallback. Have the report evidence and model comparison open.
 
-## Five-minute walkthrough
+## Suggested 15-minute session
 
-1. **Objective** — Explain the URL-to-sentiment workflow and the Moroccan Darija focus.
-2. **Live analysis** — Paste a YouTube URL, choose 20 comments and click **Analyze**. Show the selected model and percentages.
-3. **Detailed results** — Show the per-comment labels and expand **Compare individual models**. Explain why consensus can differ.
-4. **Export** — Download the CSV and show its selected prediction, consensus and model columns.
-5. **Evaluation** — Open **Model metrics**. Compare the frozen and fine-tuned MARBERT validation scores and mention the held-out limitations.
-6. **Architecture** — Show the diagram in `reports/report_support.md` and explain the API, dashboard and model artifacts.
+1. **3 minutes** Explain the audience, task and expected outputs.
+2. **4 minutes** Show the dashboard with a video URL, predictions and percentages.
+3. **2 minutes** Show individual predictions, CSV export and optional cited themes.
+4. **3 minutes** Explain the API, model selection, data preparation and evaluation.
+5. **3 minutes** Cover monitoring, latency, drift, deployment and limitations.
 
-If live fetching fails, show the existing CSV and explain the interruption. Do not present a saved result as a live request.
-
-## Expected boundaries
-
-The percentage depends on the fetched comments and may change. Latin Darija remains a limitation. The demo measures application behavior and does not establish the accuracy of individual predictions.
+Use the report support document for architecture and metrics. If a live dependency is unavailable, identify the saved example as a fallback.

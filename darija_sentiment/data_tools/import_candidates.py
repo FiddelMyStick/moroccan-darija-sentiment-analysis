@@ -9,9 +9,9 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .baseline import ROOT
-from .dataset import prepare, text_key
-from .text import clean_text
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.data_tools.dataset import prepare, text_key
+from darija_sentiment.text import clean_text
 
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 LABELS = {"positive": 1, "pos": 1, "p": 1, "negative": 0, "neg": 0, "n": 0}

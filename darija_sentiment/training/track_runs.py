@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import json
 
-from .baseline import ROOT
-from .train_models import MODELS
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.paths import MODELS
 
 
 def track_finetuned(mlflow, client, experiment_id, folder, include_checkpoint=False):

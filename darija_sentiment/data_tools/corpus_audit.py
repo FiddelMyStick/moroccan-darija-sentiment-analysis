@@ -8,8 +8,8 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .baseline import ROOT, normalize, read_rows
-from .dataset import NAMES
+from darija_sentiment.baseline import ROOT, normalize, read_rows
+from darija_sentiment.data_tools.dataset import NAMES
 
 RECORD = re.compile(r"^(['\"])(.*)\1\s*,\s*(pos|neg)\s*$", re.IGNORECASE)
 

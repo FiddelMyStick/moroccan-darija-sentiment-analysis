@@ -1,48 +1,28 @@
-# Building and releasing the demo
+# Build and release
 
-## Build types
+## Build the 1.0.0 artifact
 
-The regular CI job tests the source and builds a development image. That image does not contain trained weights. The existing portable 0.3.1 ZIP contains the ten-model demo and can be built on the Ubuntu VM.
+Pushing the `v1.0.0` tag starts **Build best-model demo image** with the checkpoint below. The workflow can also be run manually from GitHub Actions on `release/1.0.0` with version `1.0.0` and the same checkpoint values.
 
-The optional 0.4.0 best-model build uses only the fine-tuned MARBERT checkpoint. Its image contains the application, tokenizer, checkpoint and metrics. It supports prediction and CSV export with one model. Multi-model comparison requires the full demo.
+Use the existing verified checkpoint bundle when appropriate.
 
-The 0.5.0 candidate uses the same verified fine-tuned checkpoint bundle and adds the optional RAG code. Theme generation stays opt-in and needs an LLM endpoint reachable from the API container. Its grounding and coverage limits mean this feature remains experimental. The 0.5.1 candidate contains the reviewed conservative prompt update and the same model bundle; it does not improve the sentiment classifier. The 0.5.2 candidate adds optional bearer-token protection, per-request YouTube-key override and a bounded configurable LLM timeout; it does not change model weights.
+- Model URL `https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/releases/download/model-0.4.0/best-model-0.4.0.zip`
+- SHA-256 `7e641a85c3adba8f48204cfb2b6ada8478e0e5c214e9485e9b9518996c17c798`
 
-## Prepare the checkpoint bundle
+The workflow downloads the checkpoint, builds the image, runs a prediction smoke check and exports a temporary Actions artifact. Download `darija-sentiment-1.0.0-best` after the run succeeds. It contains the image archive, `compose.best.yaml`, `QUICKSTART.md` and `env.example`.
 
-On the machine with the trained checkpoint, from the project root
+The artifact is temporary. A registry publication and automatic deployment are outside the current release workflow.
+
+## Run the artifact
+
+Follow [the quick start](demo-quickstart.md). Use separate ports when an earlier version is running. The image contains the fine-tuned model only. The full comparison image uses a separate Dockerfile and requires the additional model assets.
+
+## Prepare a checkpoint bundle
+
+From a machine with the trained checkpoint, run
 
 ```powershell
 .\.venv\Scripts\python.exe -m darija_sentiment.model_bundle pack --output release/best-model-0.4.0.zip
 ```
 
-This creates a ZIP and a matching `.zip.sha256` file. The ZIP is a model asset and stays outside Git. Confirm the upstream model's redistribution terms before publishing it.
-
-## Build on GitHub
-
-1. Open **Actions**, select **Build best-model demo image**, and run it on the feature branch.
-2. Set the semantic version, defaulting to `0.5.0`, and enter the public model ZIP URL and its SHA-256 value. The existing verified 0.4.0 model bundle can be reused.
-3. The workflow checks the version, builds and smoke-tests `darija-sentiment:<version>-best`, then exposes a temporary downloadable Actions artifact containing a `.tar.gz` image, `compose.best.yaml`, `QUICKSTART.md` and blank `env.example`. The artifact is temporary and is not a registry publication.
-
-The manually triggered workflow does not publish an image to a container registry. The VM already has Docker and runs prior demo versions on ports 8002–8005 and 8502–8505. Start a new demo on unused ports, such as 8006 and 8506, after checking the live VM status. Keep the existing demos intact while validating.
-
-For versions after 0.5.0, set `DEMO_IMAGE` explicitly when starting Compose: the artifact's committed `compose.best.yaml` default remains `darija-sentiment:0.5.0-best`. For example, use `DEMO_IMAGE=darija-sentiment:0.5.2-best` for the 0.5.2 artifact.
-
-The workflow artifact includes `QUICKSTART.md` and a blank `env.example`, generated from `docs/demo-quickstart.md` and `deployment/env.example`. The real YouTube API key and bearer token are intentionally not included; copy `env.example` to a host-local `.env` and keep it private. Set `HOST_BIND_ADDRESS` to the VM Tailscale IP when the dashboard should only listen on the tailnet interface.
-
-## Run the downloaded image
-
-For the current 0.5.2 package, extract the downloaded workflow artifact on the VM, copy `env.example` to `.env`, and load the image
-
-```bash
-gzip -dc darija-sentiment-0.5.2-best.tar.gz | docker load
-DEMO_IMAGE=darija-sentiment:0.5.2-best API_PORT=8007 DASHBOARD_PORT=8507 docker compose -f compose.best.yaml up -d --no-build
-```
-
-The API and dashboard default to ports 8000 and 8501. Video fetching also requires the deployment's YouTube key. The optional LLM summary needs `LLM_BASE_URL` and `LLM_MODEL` configured for the API service. The VM image has no LLM endpoint configured by default, so leave summary generation off there unless a separately validated endpoint is available.
-
-## Version history
-
-Version branches contain new work before it is merged into `main`. Historical `snapshot-v*` tags identify reconstructed, anonymized source snapshots from the saved release ZIPs. They omit weights and datasets and are not original Git commits or complete runnable images.
-
-The final VM demonstration and remote access check are planned after the release and RAG checks. Keep that deployment validation separate from the build artifact.
+The command creates a ZIP and a checksum file. Model assets and local datasets remain outside Git. Earlier release results and decisions are recorded in [the work log](work-log.md).

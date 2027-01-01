@@ -1,25 +1,20 @@
-# Using the Darija sentiment dashboard
+# Dashboard guide
 
 ## Analyze a video
 
-1. Open the dashboard address for your running deployment. The default local address is `http://localhost:8501`.
-2. Select **YouTube video** and paste a video URL or ID.
-3. Choose the maximum number of comments and click **Analyze**.
-4. Read the positive and negative percentages and the per-comment predictions.
-5. Expand **Compare individual models** to see each model's votes.
-6. Use **Download predictions as CSV** to save the report.
+1. Open the dashboard address for your deployment.
+2. Select **YouTube video** and enter a public video URL or ID.
+3. Choose the comment limit. Leave the optional YouTube key field blank to use the server's configured key.
+4. Optionally enable **Generate optional LLM theme summary** and choose English or French.
+5. Click **Analyze**. Review the selected model's percentages, individual predictions and model consensus.
+6. Download the predictions as CSV.
 
-Video analysis requires the deployment's YouTube API key to be configured. The app fetches top-level comments, subject to availability and the chosen limit.
+## Analyze text
 
-## Analyze text directly
+Select **Comments** and enter one comment per line. The API accepts multiline comments as individual JSON strings.
 
-1. Select **Comments**.
-2. Enter one comment per line and click **Analyze**.
+## Read the results
 
-## Understanding the results
+Percentages describe the selected model's predictions for the fetched comments. They do not measure accuracy or represent every viewer. Consensus can differ from the selected model and can tie.
 
-The headline percentages use the selected model, currently fine-tuned MARBERT in the 0.3.0 demo. They describe the model's predictions for the fetched comments. They do not measure the model's accuracy or represent all viewers.
-
-Model consensus uses a majority of the individual model votes and can be tied. It can differ from the selected model's prediction. Both are included in the CSV alongside each model's vote.
-
-Latin Darija, sarcasm and short comments can be misclassified. The current production model does not apply the experimental Latin word mapper.
+The optional theme summary cites selected comments. Expand **Summary evidence** to inspect the cited text. Themes can omit comments or misinterpret dialect, sarcasm and mixed language. Predictions remain available if generation fails.

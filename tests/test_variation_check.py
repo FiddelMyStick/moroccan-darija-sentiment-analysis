@@ -1,6 +1,6 @@
 import unittest
 
-from darija_sentiment.variation_check import examples, summarize
+from darija_sentiment.research.variation_check import examples, summarize
 
 
 class VariationTests(unittest.TestCase):

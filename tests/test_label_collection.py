@@ -1,6 +1,6 @@
 import unittest
 
-from darija_sentiment.label_collection import arabic_candidate, fingerprint
+from darija_sentiment.data_tools.label_collection import arabic_candidate, fingerprint
 
 
 class CollectionTests(unittest.TestCase):

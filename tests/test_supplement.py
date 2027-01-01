@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 
 from darija_sentiment.baseline import ROOT
-from darija_sentiment.collect_supplement import collect, write_supplement
-from darija_sentiment.corpus_audit import script_profile
+from darija_sentiment.data_tools.collect_supplement import collect, write_supplement
+from darija_sentiment.data_tools.corpus_audit import script_profile
 
 
 class SupplementTests(unittest.TestCase):

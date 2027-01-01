@@ -3,7 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from darija_sentiment.dataset import ANNOTATIONS, HOLDOUT_ANNOTATOR, NAMES, prepare
+from darija_sentiment.data_tools.dataset import (
+    ANNOTATIONS,
+    HOLDOUT_ANNOTATOR,
+    NAMES,
+    prepare,
+)
 from darija_sentiment.representations import Word2VecFeatures
 from darija_sentiment.text import clean_text
 

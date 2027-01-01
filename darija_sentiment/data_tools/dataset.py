@@ -6,8 +6,8 @@ from collections import Counter, defaultdict
 
 from sklearn.model_selection import GroupShuffleSplit, train_test_split
 
-from .baseline import ROOT, read_rows
-from .text import clean_text
+from darija_sentiment.baseline import ROOT, read_rows
+from darija_sentiment.text import clean_text
 
 ANNOTATIONS = ROOT / "data/annotations"
 NAMES = ("annotator_01", "annotator_02", "annotator_03", "annotator_04")

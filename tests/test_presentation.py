@@ -2,7 +2,7 @@ import csv
 import io
 import unittest
 
-from darija_sentiment.import_candidates import script_type
+from darija_sentiment.data_tools.import_candidates import script_type
 from darija_sentiment.presentation import (
     comment_rows,
     csv_report,

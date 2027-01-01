@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 
 from .baseline import ROOT
-from .dataset import prepare
+from .data_tools.dataset import prepare
 
 REFERENCE_PATH = ROOT / "artifacts/models/drift_reference.json"
 

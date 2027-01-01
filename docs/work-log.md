@@ -116,3 +116,11 @@
 - Legion Tailscale address `100.98.156.43` successfully reached VM ports 8507 and 8007; direct LAN test `192.168.1.26:8507` failed as expected. User opened the dashboard over Tailscale and shared a live RAG result with positive/negative themes and cited comments. This remains one qualitative sample; some selected evidence was not represented in the themes.
 - The older 0.5.1/0.4.0/0.3.1/0.2.x containers remain running with their original all-interface bindings. The Tailscale-only binding applies only to 0.5.2. Avoid using or exposing the older demo ports for the final demo; consider stopping them after the user is done comparing versions. The 0.5.2 service is not exposed on the VM's LAN address.
 - Updated the tracked Compose template to accept `HOST_BIND_ADDRESS` (default `0.0.0.0`) and added it to `deployment/env.example`; updated quick-start/build notes with the VM tailnet IP. This makes the deployment setting reproducible in future artifacts. The current VM Compose file was manually bound to the literal `100.66.147.42`; it is not yet using the new variable-based template.
+
+## 1.0.0 release preparation
+
+- Created `release/1.0.0` from the validated feature branch. Grouped dataset collection and preparation under `data_tools`, training and evaluation under `training`, and Latin Darija experiments under `research`. Updated imports, command references and the migration guide.
+- Kept the serving entry points and serialized model representation paths stable. Moved shared artifact locations into `darija_sentiment.paths` so inference no longer imports the training command module.
+- Set package, API documentation and default image versions to 1.0.0. Added a build trigger for the `v1.0.0` tag while retaining manual workflow dispatch. The existing checkpoint and RAG behavior remain unchanged.
+- Rewrote the current README, release guide, dashboard guide, demo plan and handoff. Archived the historical 0.3.1 release instructions under `docs/history/`.
+- The 0.5.2 VM validation remains the latest live evidence. A 1.0.0 image build and VM acceptance are still pending. No datasets, weights or local environment values were added to Git.

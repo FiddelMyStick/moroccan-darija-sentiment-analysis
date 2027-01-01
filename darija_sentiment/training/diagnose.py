@@ -9,11 +9,11 @@ from pathlib import Path
 
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
-from .baseline import ROOT
-from .dataset import prepare
-from .representations import ArabicEncoder, FineTunedEncoder
-from .text import clean_text
-from .train_models import ENCODER, MODELS
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.data_tools.dataset import prepare
+from darija_sentiment.paths import ENCODER, MODELS
+from darija_sentiment.representations import ArabicEncoder, FineTunedEncoder
+from darija_sentiment.text import clean_text
 
 NEGATION = re.compile(r"(?:^|\s)(?:ماشي|مشي|مش|لا|لم|ما|مكاينش|ماكينش)(?:\s|$)")
 

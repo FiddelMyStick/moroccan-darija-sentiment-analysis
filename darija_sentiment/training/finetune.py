@@ -15,10 +15,10 @@ from sklearn.metrics import (
     f1_score,
 )
 
-from .baseline import ROOT
-from .dataset import prepare
-from .text import clean_text
-from .train_models import ENCODER
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.data_tools.dataset import prepare
+from darija_sentiment.paths import ENCODER
+from darija_sentiment.text import clean_text
 
 
 def score(truth, predicted):

@@ -2,8 +2,8 @@
 
 import json
 
-from .baseline import ROOT
-from .train_models import MODELS
+from darija_sentiment.baseline import ROOT
+from darija_sentiment.paths import MODELS
 
 
 def main():
