@@ -20,7 +20,7 @@ nano .env
 
 Set `YOUTUBE_API_KEY` to your own YouTube Data API v3 key. Leave the LLM settings blank until you have an endpoint reachable from the API container. Save and close the editor. The key is not included in this package.
 
-Set a private shared API token if the API should require authentication. Generate it on the VM with `openssl rand -hex 32`, then put the same value in `API_BEARER_TOKEN` here. Keep the `.env` file private. Leave it blank only when access is restricted to a trusted network. `LLM_TIMEOUT_SECONDS` defaults to 45 seconds and accepts values from 1 to 300.
+Set a private shared API token if the API should require authentication. Generate it on the VM with `openssl rand -hex 32`, then put the same value in `API_BEARER_TOKEN` here. Keep the `.env` file private. Leave it blank only when access is restricted to a trusted network. `LLM_TIMEOUT_SECONDS` defaults to 45 seconds and accepts values from 1 to 300. Compose binds ports to `HOST_BIND_ADDRESS`; its default is `0.0.0.0` for general Docker hosts. Set it to the VM's Tailscale IP to listen only on that interface.
 
 Start the demo alongside older versions using the versioned image name and unused ports:
 
@@ -30,7 +30,7 @@ docker compose -f compose.best.yaml ps
 curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://localhost:8007/health
 ```
 
-Open `http://<VM-address>:8507/` in a browser. For the current VM, use `http://192.168.1.26:8507/` from the same LAN.
+Open `http://<VM-address>:8507/` in a browser. For the current VM over Tailscale, use `http://100.66.147.42:8507/`. Set `HOST_BIND_ADDRESS=100.66.147.42` in `.env` before starting to bind only to that interface. If using a generic VM without Tailscale, retain `HOST_BIND_ADDRESS=0.0.0.0` and protect the service at its network boundary.
 
 If you change `.env` after starting the API, recreate the API container so Compose passes the updated values:
 

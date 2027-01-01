@@ -12,7 +12,7 @@ services:
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-45}
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "${HOST_BIND_ADDRESS:-0.0.0.0}:${API_PORT:-8000}:8000"
     volumes:
       - sentiment-logs:/app/logs
     restart: unless-stopped
@@ -23,7 +23,7 @@ services:
       API_URL: http://api:8000
       API_BEARER_TOKEN: ${API_BEARER_TOKEN:-}
     ports:
-      - "${DASHBOARD_PORT:-8501}:8501"
+      - "${HOST_BIND_ADDRESS:-0.0.0.0}:${DASHBOARD_PORT:-8501}:8501"
     depends_on:
       - api
     restart: unless-stopped

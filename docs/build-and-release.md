@@ -28,7 +28,7 @@ The manually triggered workflow does not publish an image to a container registr
 
 For versions after 0.5.0, set `DEMO_IMAGE` explicitly when starting Compose: the artifact's committed `compose.best.yaml` default remains `darija-sentiment:0.5.0-best`. For example, use `DEMO_IMAGE=darija-sentiment:0.5.2-best` for the 0.5.2 artifact.
 
-The workflow artifact includes `QUICKSTART.md` and a blank `env.example`, generated from `docs/demo-quickstart.md` and `deployment/env.example`. The real YouTube API key and bearer token are intentionally not included; copy `env.example` to a host-local `.env` and keep it private.
+The workflow artifact includes `QUICKSTART.md` and a blank `env.example`, generated from `docs/demo-quickstart.md` and `deployment/env.example`. The real YouTube API key and bearer token are intentionally not included; copy `env.example` to a host-local `.env` and keep it private. Set `HOST_BIND_ADDRESS` to the VM Tailscale IP when the dashboard should only listen on the tailnet interface.
 
 ## Run the downloaded image
 
