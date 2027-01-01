@@ -10,7 +10,7 @@ Legion reached the API and dashboard on the VM's Tailscale address. The dashboar
 
 The source groups data tools, training and research modules into separate packages and sets the project and release defaults to 1.0.0. The API and saved model representation import paths remain unchanged.
 
-A fresh 1.0.0 image build and VM acceptance run remain pending. Check image health, prediction, video fetching, CSV export and optional theme output before marking that artifact accepted.
+The [1.0.0 image build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904) and [tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed. VM acceptance remains pending. Check image health, prediction, video fetching, CSV export and optional theme output before marking that artifact accepted.
 
 ## Limitations
 

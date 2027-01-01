@@ -39,7 +39,7 @@ Run training and comparison from the project root after placing the datasets and
 
 See [RELEASE.md](RELEASE.md) for the portable image, [USER_GUIDE.md](USER_GUIDE.md) for the dashboard, and [the service contract](docs/service-contract.md) for API clients.
 
-The 0.5.2 deployment was validated on the Ubuntu VM. The 1.0.0 source reorganizes offline modules and updates release metadata. Its image and deployment still need a fresh build and acceptance check. See [the work log](docs/work-log.md), [acceptance notes](reports/final_acceptance.md) and [report support](reports/report_support.md) for evidence and limitations.
+The 0.5.2 deployment was validated on the Ubuntu VM. The 1.0.0 tag passed Project tests and the image build. VM acceptance of the new image remains pending. See [the work log](docs/work-log.md), [acceptance notes](reports/final_acceptance.md) and [report support](reports/report_support.md) for evidence and limitations.
 
 See [the 1.0.0 migration guide](docs/migration-1.0.0.md) for changed offline command paths.
 

@@ -2,7 +2,7 @@
 
 ## Current state
 
-Work on `release/1.0.0`. The validated VM deployment is 0.5.2. The 1.0.0 source reorganizes offline modules and updates package and image defaults. A new image and VM acceptance run remain pending.
+The `v1.0.0` tag points to `adbd11f` on `release/1.0.0`. The validated VM deployment is 0.5.2. The 1.0.0 source reorganizes offline modules and updates package and image defaults. The tagged CI and image build passed. VM acceptance remains pending.
 
 ## Read first
 
@@ -13,7 +13,7 @@ Work on `release/1.0.0`. The validated VM deployment is 0.5.2. The 1.0.0 source 
 
 ## Continue
 
-Review the release branch and the CI result. The `v1.0.0` tag starts the image build using the checkpoint recorded in `docs/build-and-release.md`. A manual build is also available. Validate the artifact alongside the working 0.5.2 demo before choosing the final demonstration deployment.
+Download `darija-sentiment-1.0.0-best` from the [successful build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904). Follow `docs/demo-quickstart.md` and validate the artifact alongside the working 0.5.2 demo before choosing the final demonstration deployment. The [tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed.
 
 ## Constraints and decisions
 

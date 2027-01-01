@@ -11,6 +11,8 @@ Use the existing verified checkpoint bundle when appropriate.
 
 The workflow downloads the checkpoint, builds the image, runs a prediction smoke check and exports a temporary Actions artifact. Download `darija-sentiment-1.0.0-best` after the run succeeds. It contains the image archive, `compose.best.yaml`, `QUICKSTART.md` and `env.example`.
 
+The [1.0.0 build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904) passed in 3m31s. GitHub reports artifact digest `sha256:70b677e96c4323453359819d8b5c401e5af1501fa9e36e7125f2891cfcaec491`. The [tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed in 2m48s.
+
 The artifact is temporary. A registry publication and automatic deployment are outside the current release workflow.
 
 ## Run the artifact
