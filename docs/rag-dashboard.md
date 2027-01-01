@@ -18,4 +18,4 @@ The integrated API and dashboard checks verified that summaries are optional, En
 
 ## Release boundary
 
-Keep the validated 0.4.0 best-model VM demo available. The optional RAG UI is integrated and has passed a limited live API/dashboard check. The 0.5.1 artifact contains the reviewed prompt update and is staged locally; validate it alongside the existing VM demos. Do not claim RAG is fully validated.
+Keep the validated 0.4.0 best-model VM demo available. The optional RAG UI is integrated and has passed a limited live API/dashboard check. The 0.5.1 image contains the reviewed prompt update and is running on the VM beside the old demos. Its health check passes. The VM still needs a host-local YouTube API key for video fetching and a reachable LLM endpoint for live RAG. Do not claim RAG is fully validated.

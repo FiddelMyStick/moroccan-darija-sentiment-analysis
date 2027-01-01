@@ -28,13 +28,15 @@ The manually triggered workflow does not publish an image to a container registr
 
 For versions after 0.5.0, set `DEMO_IMAGE` explicitly when starting Compose: the artifact's committed `compose.best.yaml` default remains `darija-sentiment:0.5.0-best`. For example, use `DEMO_IMAGE=darija-sentiment:0.5.1-best` for the 0.5.1 artifact.
 
+The portable ZIP package includes `QUICKSTART.md` and a blank `.env.example`. The checked-in source guide is `docs/demo-quickstart.md`. The real YouTube API key is intentionally not included; create a host-local `.env` from the example and keep it private.
+
 ## Run the downloaded image
 
-After downloading and extracting the Actions artifact on the VM, load the image
+For the current 0.5.1 package, extract the portable ZIP on the VM, create `.env` from `.env.example`, and load the image
 
 ```bash
-gzip -dc darija-sentiment-0.5.0-best.tar.gz | docker load
-API_PORT=8006 DASHBOARD_PORT=8506 docker compose -f compose.best.yaml up -d --no-build
+gzip -dc darija-sentiment-0.5.1-best.tar.gz | docker load
+DEMO_IMAGE=darija-sentiment:0.5.1-best API_PORT=8006 DASHBOARD_PORT=8506 docker compose -f compose.best.yaml up -d --no-build
 ```
 
 The API and dashboard default to ports 8000 and 8501. Video fetching also requires the deployment's YouTube key. The optional LLM summary needs `LLM_BASE_URL` and `LLM_MODEL` configured for the API service. The VM image has no LLM endpoint configured by default, so leave summary generation off there unless a separately validated endpoint is available.
