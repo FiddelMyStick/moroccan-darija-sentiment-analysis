@@ -2,7 +2,7 @@
 
 ## Current state
 
-The `v1.0.0` tag points to `adbd11f` on `release/1.0.0`. The validated VM deployment is 0.5.2. The 1.0.0 source reorganizes offline modules and updates package and image defaults. The tagged CI and image build passed. VM acceptance remains pending.
+The `v1.0.0` tag points to `adbd11f` on `release/1.0.0`. Tagged CI and the image build passed. The user loaded the 1.0.0 image on Archer, started both services and confirmed the dashboard and functional checks worked. See `reports/final_acceptance.md` for the scope of the evidence.
 
 ## Read first
 
@@ -13,7 +13,7 @@ The `v1.0.0` tag points to `adbd11f` on `release/1.0.0`. The validated VM deploy
 
 ## Continue
 
-Download `darija-sentiment-1.0.0-best` from the [successful build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904). Follow `docs/demo-quickstart.md` and validate the artifact alongside the working 0.5.2 demo before choosing the final demonstration deployment. The [tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed.
+Use the accepted 1.0.0 hosted demo for the presentation. See `docs/demo-quickstart.md` for setup and `reports/demo_plan.md` for the demonstration. The [successful build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904) provides the temporary image artifact. The [tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed. Public-service readiness has not been established.
 
 ## Constraints and decisions
 

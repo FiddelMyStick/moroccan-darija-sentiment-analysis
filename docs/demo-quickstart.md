@@ -2,6 +2,14 @@
 
 The portable artifact contains a prebuilt CPU image, Compose file and environment template. The image includes the fine-tuned MARBERT checkpoint. The optional LLM runs separately.
 
+## Hosted and standalone use
+
+For hosted use, the operator runs the image once on Archer. Visitors use the dashboard or the API at the operator-provided address and do not need Docker, Python, MARBERT or Qwen installed. The optional LLM runs on a separate machine and is only needed for theme generation.
+
+For standalone use, another operator runs the same image on a Docker host. Direct text predictions work with the bundled model. Video retrieval needs a YouTube Data API key configured on the server or supplied for that request. The optional theme summary needs a reachable LLM endpoint. Neither external service is bundled in the image.
+
+The dashboard and external clients both use the same FastAPI prediction service. See `docs/service-contract.md` in the source repository for the full request and response contract. The running API also exposes `/docs`.
+
 ## Load and start
 
 Extract the downloaded artifact into a new directory on the Docker host. From that directory run

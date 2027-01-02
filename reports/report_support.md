@@ -1,6 +1,6 @@
 # Project report support
 
-The 1.0.0 source reorganizes offline tools and retains the existing model and serving behavior. The validated VM image is 0.5.2. Its best-model image contains the fine-tuned MARBERT classifier. The full comparison setup described below contains ten models. Check `reports/final_acceptance.md` for the current release status.
+The 1.0.0 source reorganizes offline tools and retains the existing model and serving behavior. The user confirmed functional acceptance of the 1.0.0 VM image. Its best-model image contains the fine-tuned MARBERT classifier. The full comparison setup described below contains ten models. Check `reports/final_acceptance.md` for the current release status.
 
 ## Objective
 

@@ -126,3 +126,24 @@
 - The 0.5.2 VM validation remains the latest live evidence. A 1.0.0 image build and VM acceptance are still pending. No datasets, weights or local environment values were added to Git.
 - Release commit `adbd11f` passed [Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225299806) in 2m57s. Published `v1.0.0` on that commit. [Tagged Project tests](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225666019) passed in 2m48s and the [image build](https://github.com/FiddelMyStick/moroccan-darija-sentiment-analysis/actions/runs/53225665904) passed in 3m31s.
 - GitHub lists `darija-sentiment-1.0.0-best` at 1.11 GB with artifact digest `sha256:70b677e96c4323453359819d8b5c401e5af1501fa9e36e7125f2891cfcaec491`. This digest identifies the Actions artifact, not the inner image tarball. The artifact is temporary. VM acceptance of 1.0.0 remains pending.
+
+## Hosted versus standalone clarification
+
+- The image includes application code and the fine-tuned sentiment checkpoint. Visitors to a hosted deployment need only a browser or an API client. YouTube retrieval and optional LLM themes depend on separately available services.
+- Clarified both modes in `docs/demo-quickstart.md`. A read-only attempt to reach Archer from this session failed because the SSH alias did not resolve and the direct connection was denied by the environment. No VM changes were made. The 1.0.0 live acceptance check remains pending.
+
+## 1.0.0 hosted acceptance
+
+- The user loaded `darija-sentiment:1.0.0-best` on Archer and showed both containers running on ports 8008 and 8508. `/health` returned `status: ok` and `models_loaded: true`.
+- The user confirmed the dashboard and requested functional checks worked. This includes text prediction, CSV export, video retrieval and optional theme generation. Individual result payloads were not provided for these checks.
+- Updated the acceptance notes and handoff. The hosted arrangement uses Archer for the API and dashboard and Elucidator for optional Qwen themes. Functional acceptance does not establish public-service readiness.
+
+## Visitor workflow clarification
+
+- Added operator and visitor roles to `USER_GUIDE.md`, including the distinction between YouTube retrieval and optional theme generation. The existing service contract covers API details.
+
+## Final repository handoff
+
+- Updated current release notes, the course checklist, demo plan and report support to reflect user-confirmed 1.0.0 functional acceptance.
+- Added `docs/report-handoff.md` as the reading order and evidence map for the colleague preparing the report and slides. Historical notes retain their original dates and context.
+- The release branch descends from `main` and can be fast-forwarded. The `v1.0.0` tag identifies the original tested application commit. Subsequent documentation commits do not change that image.

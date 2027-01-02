@@ -1,5 +1,13 @@
 # Dashboard guide
 
+## Who does what
+
+The demo operator runs the Docker services on Archer. Elucidator runs the optional Qwen theme model. Visitors open the operator-provided dashboard address in their browser or use the prediction API from their own application. Visitors do not need to install the model or run Docker.
+
+The operator can provide a default YouTube key for video retrieval. The dashboard also offers an optional per-request YouTube key field. Direct text prediction needs no YouTube key. Optional themes depend on the separate Qwen service.
+
+For API integration, the running service exposes its request examples and schema at `/docs`. The source repository contains the detailed response description in `docs/service-contract.md`. The operator is responsible for providing the applicable service access arrangements.
+
 ## Analyze a video
 
 1. Open the dashboard address for your deployment.

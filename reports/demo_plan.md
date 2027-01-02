@@ -2,7 +2,7 @@
 
 ## Preparation
 
-Use the validated 0.5.2 deployment until the 1.0.0 artifact passes acceptance. Choose a video with available comments and keep a CSV export as a fallback. Have the report evidence and model comparison open.
+Use the accepted 1.0.0 deployment. Choose a video with available comments and keep a CSV export as a fallback. Have the report evidence and model comparison open.
 
 ## Suggested 15-minute session
 
